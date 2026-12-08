@@ -524,7 +524,7 @@ addEventListener('hashchange', route);
   await Promise.all([
     Promise.race([fonts, sleep(2500)]).catch(() => {}),
     ...FINISHES.map(f => loadImage(f.src).then(i => { faces[f.k] = i; }).catch(() => {})),
-    loadImage('assets/scene.svg').then(i => { sceneImg = i; }).catch(() => {}),
+    loadImage('assets/scene.svg?v=20261208d').then(i => { sceneImg = i; }).catch(() => {}),
   ]);
   route();
 })();

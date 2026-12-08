@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261208d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,7 +34,7 @@
 
   <!-- 1 · LANDING -->
   <section class="screen dark pad" id="s-home" aria-labelledby="homeTitle">
-    <img class="scene" src="assets/scene.svg" alt="Drumheller Fountain at dusk with Mt. Rainier behind it">
+    <img class="scene" src="assets/scene.svg?v=20261208d" alt="Drumheller Fountain at dusk with Mt. Rainier behind it">
     <div class="scene-fade"></div>
     <header class="topbar">
       <div class="place"><span class="kicker">Welcome to</span><h1 id="homeTitle">Drumheller Fountain</h1></div>
@@ -143,7 +143,7 @@
 
   <!-- 4 · CAMERA PRIMER -->
   <section class="screen dark" id="s-camera" hidden aria-labelledby="camTitle">
-    <img class="blur-scene" src="assets/scene.svg" alt="">
+    <img class="blur-scene" src="assets/scene.svg?v=20261208d" alt="">
     <div class="pad" style="position:relative;padding-bottom:0">
       <header class="topbar">
         <a class="icon-btn" href="#wish" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
@@ -173,7 +173,7 @@
 
   <!-- 5 · TOSS -->
   <section class="screen dark" id="s-toss" hidden aria-labelledby="tossTitle">
-    <img id="tossScene" src="assets/scene.svg" alt="Drumheller Fountain">
+    <img id="tossScene" src="assets/scene.svg?v=20261208d" alt="Drumheller Fountain">
     <video id="cam" playsinline muted autoplay hidden></video>
     <div class="vignette"></div>
     <h1 id="tossTitle" class="sr-only">Toss your coin</h1>
@@ -195,7 +195,7 @@
 
   <!-- 6 · DONE -->
   <section class="screen dark pad" id="s-done" hidden aria-labelledby="doneTitle">
-    <img class="done-scene" src="assets/scene.svg" alt="">
+    <img class="done-scene" src="assets/scene.svg?v=20261208d" alt="">
     <div class="done-fade"></div>
     <header class="topbar" style="position:relative;justify-content:flex-end">
       <a class="icon-btn" href="#home" aria-label="Close and go back to the fountain"><svg aria-hidden="true"><use href="#i-close"/></svg></a>
@@ -263,6 +263,6 @@
   <div id="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261208d"></script>
 </body>
 </html>
