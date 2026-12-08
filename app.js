@@ -472,12 +472,6 @@ $('#flipBtn').onclick = async () => {
 $('#viewShare').onclick = () => viewing && shareCoin(viewing);
 
 /* ---------- 1 · home ---------- */
-function renderHome() {
-  const recent = allCoins().filter(c => publicWish(c)).slice(0, 2);
-  $('#floaters').replaceChildren(...recent.map(c => el('a', { class: 'floater', href: '#view/' + c.id, 'aria-label': `Wish: ${c.wish}` },
-    el('img', { class: 'mini', src: coinURL(c, 120), alt: '' }), el('span', { text: c.wish }))));
-}
-
 function fitHomeScene() { // keep the fountain basin visible just above the text panel on any screen height
   const sec = $('#s-home'), img = $('#s-home .scene'), fade = $('#s-home .scene-fade'), panel = $('#s-home .home-panel');
   if (sec.hidden) return;
@@ -509,7 +503,7 @@ function route() {
   Object.entries(SCREENS).forEach(([k, sel]) => { $(sel).hidden = k !== name; });
   const prev = current; current = name;
   const sec = $(SCREENS[name]);
-  if (name === 'home') { renderHome(); fitHomeScene(); }
+  if (name === 'home') fitHomeScene();
   if (name === 'wish') { syncPickers(); redrawBase(); redrawInk(); $('#wishText').value = draft.wish; $('#wishCount').textContent = `${draft.wish.length}/160`; $('#shareWish').checked = draft.share; }
   if (name === 'camera') $('#readyCoin').src = coinURL(draftCoin(), 360, false);
   if (name === 'toss') enterToss();

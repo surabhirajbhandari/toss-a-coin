@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:#12142C;color:var(--ink);font:15px/1.4
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-.chip-btn,.floater,.spot,.icon-btn,.add-card,.btn{text-decoration:none}
+.chip-btn,.spot,.icon-btn,.add-card,.btn{text-decoration:none}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .light :focus-visible{outline-color:var(--ink)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -62,12 +62,6 @@ h1,h2{margin:0;font-family:var(--f-display);font-weight:800;letter-spacing:-.012
 .place{display:flex;flex-direction:column}
 .place .kicker{font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.2;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .place h1{font-size:24px;line-height:1.05;margin-top:2px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
-.floaters{position:relative;height:120px;margin-top:20px}
-.floater{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 11px 7px 7px;border-radius:16px;background:var(--dim);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;text-align:left;max-width:200px}
-.floater:nth-child(1){left:0;top:0}
-.floater:nth-child(2){right:0;top:60px;max-width:186px}
-.floater .mini{width:30px;height:30px;flex:none}
-.floater span{font-family:var(--f-hand);font-weight:500;font-size:17px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .home-panel{position:relative;margin-top:auto;display:flex;flex-direction:column;gap:14px}
 .home-panel h2{font-size:30px;line-height:1.05}
 .home-panel p{margin:0;color:var(--lav)}
