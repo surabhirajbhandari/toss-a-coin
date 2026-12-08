@@ -60,7 +60,7 @@ h1,h2{margin:0;font-family:var(--f-display);font-weight:800;letter-spacing:-.012
 .scene-fade{position:absolute;left:0;right:0;top:44%;height:16%;background:linear-gradient(180deg,rgba(29,31,63,0) 0%,var(--night) 100%);pointer-events:none}
 #s-home .topbar{position:relative;align-items:flex-start}
 .place{display:flex;flex-direction:column}
-.place .hand{font-weight:700;font-size:22px;line-height:1;color:var(--lime)}
+.place .kicker{font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.2;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .place h1{font-size:24px;line-height:1.05;margin-top:2px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .floaters{position:relative;height:120px;margin-top:20px}
 .floater{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 11px 7px 7px;border-radius:16px;background:var(--dim);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;text-align:left;max-width:200px}
