@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D1F3F">
+<title>Toss a Coin · Drumheller Wishes</title>
+<meta name="description" content="Make a wish and leave your mark at UW's Drumheller Fountain. Toss a digital coin and read the wishes others have left here.">
+<meta property="og:title" content="Toss a Coin · Drumheller Wishes">
+<meta property="og:description" content="Make a wish and leave your mark. Toss a digital coin into Drumheller Fountain.">
+<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></g></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- 1 · LANDING -->
+  <section class="screen dark pad" id="s-home" aria-labelledby="homeTitle">
+    <img class="scene" src="assets/scene.svg" alt="Drumheller Fountain at dusk with Mt. Rainier behind it">
+    <div class="scene-fade"></div>
+    <header class="topbar">
+      <div class="place"><span class="hand">Welcome to</span><h1 id="homeTitle">Drumheller Fountain</h1></div>
+      <a class="chip-btn" href="#map"><svg aria-hidden="true"><use href="#i-pin"/></svg>Map</a>
+    </header>
+    <div class="floaters" id="floaters" aria-label="Wishes left here recently"></div>
+    <div class="home-panel">
+      <h2>Make a wish.<br>Leave your mark.</h2>
+      <p>Toss a digital coin into the fountain and read the wishes others have left here.</p>
+      <ol class="steps" aria-label="How it works">
+        <li><b>1</b>Write a wish</li>
+        <li><b>2</b>Sign your coin</li>
+        <li><b>3</b>Toss it in</li>
+      </ol>
+      <a class="btn lime" href="#wish" data-new><img src="assets/coin-gold.svg" alt="">Make a wish</a>
+      <a class="link-btn" href="#coll">Read wishes left here<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 2 · MAP -->
+  <section class="screen light pad scroll" id="s-map" hidden aria-labelledby="mapTitle">
+    <header class="topbar" style="justify-content:flex-start;gap:12px">
+      <a class="icon-btn" href="#home" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+      <h1 id="mapTitle" style="font-size:22px">Wish spots on campus</h1>
+    </header>
+    <p class="muted" style="margin:10px 0 14px;font-size:14px">Each spot keeps its own collection, so your mark stays with the place you care about.</p>
+    <div class="map-card">
+      <svg viewBox="0 0 350 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map, not to scale: The Quad at the top right, Suzzallo Library on the left, Drumheller Fountain at the bottom">
+        <rect x="196" y="20" width="122" height="74" rx="14" fill="#CFDCC6"/>
+        <rect x="44" y="90" width="120" height="62" rx="10" fill="#D7D2C6"/>
+        <path d="M150 182 L 330 250 L 350 250 L 350 232 L 190 172 Z" fill="#CFDCC6"/>
+        <ellipse cx="170" cy="192" rx="34" ry="14" fill="#B9C8E6"/>
+        <path d="M104 150 C 120 172 140 182 170 190" fill="none" stroke="#1C2033" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+        <path d="M150 120 C 190 112 220 94 250 68" fill="none" stroke="#1C2033" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+        <g fill="#E89BB2"><circle cx="214" cy="36" r="7"/><circle cx="257" cy="36" r="7"/><circle cx="300" cy="36" r="7"/><circle cx="214" cy="78" r="7"/><circle cx="257" cy="78" r="7"/><circle cx="300" cy="78" r="7"/></g>
+        <text x="332" y="242" text-anchor="end" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#4E5A4C">Rainier Vista</text>
+      </svg>
+      <span class="pin" style="left:61%;top:9%"></span>
+      <span class="pin" style="left:21%;top:31%"></span>
+      <span class="pin here" style="left:43%;top:57%"></span>
+      <span class="here-tag" style="left:57%;top:63%">You are here</span>
+      <span class="map-note">Not to scale</span>
+    </div>
+    <div class="spots" style="margin-top:14px">
+      <a class="spot live" href="#home">
+        <span class="spot-ico" style="background:var(--lime)"><img src="assets/coin-gold.svg" alt=""></span>
+        <span class="spot-txt"><b>Drumheller Fountain</b><span>Toss a coin with a wish</span></span>
+        <span class="tag on">Open now</span>
+      </a>
+      <button class="spot" type="button" data-soon="The Quad">
+        <span class="spot-ico" style="background:#F7DDE6"><svg viewBox="0 0 24 24" fill="none" stroke="#9C2F55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C10 6 12 3.5 12 3.5s2 2.5 0 6.3M14.1 11.3c3.6-1.9 6 .2 6 .2s-1.7 2.8-5.9 1.9M13.3 14c2 3.6-.3 6-.3 6s-2.7-1.6-1.7-5.8M10.6 14c-2 3.6.3 6 .3 6M9.9 11.3C6.3 9.4 3.9 11.5 3.9 11.5s1.7 2.8 5.9 1.9"/></svg></span>
+        <span class="spot-txt"><b>The Quad</b><span>Plant a blossom that opens in spring</span></span>
+        <span class="tag">Soon</span>
+      </button>
+      <button class="spot" type="button" data-soon="Suzzallo Library">
+        <span class="spot-ico" style="background:#DCE6F7"><svg viewBox="0 0 24 24" fill="none" stroke="#2F4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg></span>
+        <span class="spot-txt"><b>Suzzallo Library</b><span>Pin where you’re from on the globe</span></span>
+        <span class="tag">Soon</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3 · WISH + COIN -->
+  <section class="screen light" id="s-wish" hidden aria-labelledby="wishTitle">
+    <div class="scroll grow" style="padding-top:calc(var(--safe-t) + 14px)">
+      <div class="wish-body">
+        <header class="topbar">
+          <a class="icon-btn" href="#home" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+          <span class="step">Step 1 of 2</span>
+          <span style="width:44px"></span>
+        </header>
+        <h1 id="wishTitle">Make a wish and sign your coin</h1>
+        <div class="coin-row">
+          <div class="rail">
+            <button class="tool" type="button" id="undoBtn" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+            <button class="tool" type="button" id="textBtn" aria-label="Type text on the coin" aria-pressed="false">Aa</button>
+            <button class="tool" type="button" id="clearBtn" aria-label="Clear the coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <div class="coin-stage">
+            <canvas id="base" width="600" height="600" aria-hidden="true"></canvas>
+            <canvas id="ink" width="600" height="600" role="img" aria-label="Your coin. Draw or sign on it with your finger."></canvas>
+            <span class="draw-here" id="drawHere">Draw or sign here</span>
+          </div>
+          <div class="rail" role="radiogroup" aria-label="Pen colour" id="pens"></div>
+        </div>
+        <p class="hint">Draw or sign with your finger.</p>
+        <form class="type-row" id="typeRow" hidden>
+          <label class="sr-only" for="typeInput">Text to put on your coin</label>
+          <input id="typeInput" maxlength="14" placeholder="Type on your coin" autocomplete="off">
+          <button type="submit">Add</button>
+        </form>
+        <div class="finishes" role="radiogroup" aria-label="Coin finish" id="finishes"></div>
+        <div class="wish-field">
+          <div class="lbl"><label for="wishText">Your wish <span>travels with this coin</span></label><span class="count" id="wishCount">0/160</span></div>
+          <textarea id="wishText" class="lined" maxlength="160" placeholder="I wish…"></textarea>
+        </div>
+        <label class="switch-row">
+          <input type="checkbox" id="shareWish" checked>
+          <span><b>Let others read my wish</b><br><span class="muted">Off: people only see your coin</span></span>
+        </label>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <button class="btn ink" type="button" id="toToss">Next: toss it in<svg class="up" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 4 · CAMERA PRIMER -->
+  <section class="screen dark" id="s-camera" hidden aria-labelledby="camTitle">
+    <img class="blur-scene" src="assets/scene.svg" alt="">
+    <div class="pad" style="position:relative;padding-bottom:0">
+      <header class="topbar">
+        <a class="icon-btn" href="#wish" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+        <span class="step">Step 2 of 2</span>
+        <span style="width:44px"></span>
+      </header>
+    </div>
+    <div class="ready">
+      <img class="coin" id="readyCoin" alt="Your coin">
+      <span class="pill-note">Your coin and wish are ready</span>
+    </div>
+    <div class="sheet">
+      <span class="sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.8"/></svg></span>
+      <div>
+        <h1 id="camTitle">Toss it into the real fountain</h1>
+        <p>Point your phone at the fountain and watch your coin land in the water on your screen.</p>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.6 3.4M6.6 6.6C4 8.3 2.5 12 2.5 12S6 19 12 19a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span><b>Nothing is recorded.</b> No photos or video are saved or sent.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>The camera is on only while you toss.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1C2033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Your browser will ask to use the camera next. Tap <b>Allow</b>.</span></li>
+      </ul>
+      <button class="btn ink" type="button" id="camYes">Turn on camera</button>
+      <button class="btn ghost" type="button" id="camNo">Toss without the camera</button>
+    </div>
+  </section>
+
+  <!-- 5 · TOSS -->
+  <section class="screen dark" id="s-toss" hidden aria-labelledby="tossTitle">
+    <img id="tossScene" src="assets/scene.svg" alt="Drumheller Fountain">
+    <video id="cam" playsinline muted autoplay hidden></video>
+    <div class="vignette"></div>
+    <h1 id="tossTitle" class="sr-only">Toss your coin</h1>
+    <div class="pad" style="position:relative;z-index:3;padding-bottom:0">
+      <header class="topbar">
+        <a class="icon-btn dimmed" href="#wish" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+        <button class="chip-btn" type="button" id="camToggle" aria-pressed="false"><span id="camDot" style="width:9px;height:9px;border-radius:50%;background:#9C96C4"></span><span id="camLabel">Drawing view</span></button>
+      </header>
+      <div class="wish-chip" id="wishChip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--lime)"><use href="#i-star" fill="none"/></svg><span id="wishChipText"></span></div>
+    </div>
+    <div id="ring"><span class="aim" id="aimText">Aim the ring at the water</span></div>
+    <div class="toss-foot">
+      <span class="swipe-hint" id="swipeHint"><svg aria-hidden="true" style="color:var(--lime)"><use href="#i-up"/></svg>Swipe up to toss</span>
+      <img id="tossCoin" alt="Your coin. Swipe up to toss it into the fountain.">
+      <button class="tap-toss" type="button" id="tapToss">Can’t swipe? Tap here to toss</button>
+    </div>
+    <canvas id="fx"></canvas>
+  </section>
+
+  <!-- 6 · DONE -->
+  <section class="screen dark pad" id="s-done" hidden aria-labelledby="doneTitle">
+    <img class="done-scene" src="assets/scene.svg" alt="">
+    <div class="done-fade"></div>
+    <header class="topbar" style="position:relative;justify-content:flex-end">
+      <a class="icon-btn" href="#home" aria-label="Close and go back to the fountain"><svg aria-hidden="true"><use href="#i-close"/></svg></a>
+    </header>
+    <div class="landed">
+      <svg viewBox="0 0 390 300" aria-hidden="true">
+        <g fill="none" stroke="#fff"><ellipse cx="195" cy="232" rx="70" ry="13" stroke-opacity=".75" stroke-width="2.5"/><ellipse cx="195" cy="232" rx="112" ry="21" stroke-opacity=".45" stroke-width="2"/><ellipse cx="195" cy="232" rx="160" ry="30" stroke-opacity=".2" stroke-width="1.5"/></g>
+        <g fill="#D9F24C"><path d="M78 70 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4 z"/><path d="M312 46 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/><path d="M318 168 l3.5 9 l9 3.5 l-9 3.5 l-3.5 9 l-3.5 -9 l-9 -3.5 l9 -3.5 z"/><path d="M60 182 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z"/></g>
+      </svg>
+      <img class="coin" id="doneCoin" alt="Your coin">
+    </div>
+    <div class="done-body">
+      <h1 id="doneTitle" tabindex="-1">Your wish is in<br>the fountain</h1>
+      <p>It’s saved here at Drumheller, so you can come back and find it later.</p>
+      <div class="meta-card">
+        <svg aria-hidden="true" style="color:var(--lime)"><use href="#i-pin"/></svg>
+        <div><b id="doneId">Coin</b><span id="doneMeta"></span></div>
+      </div>
+      <div class="grow"></div>
+      <a class="btn lime" href="#coll" id="seeAll">See it with everyone’s coins</a>
+      <div class="two">
+        <button class="btn ghost" type="button" id="saveCoin"><svg aria-hidden="true"><use href="#i-save"/></svg>Save</button>
+        <button class="btn ghost" type="button" id="shareCoin"><svg aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · COLLECTION -->
+  <section class="screen light pad scroll" id="s-coll" hidden aria-labelledby="collTitle">
+    <header class="topbar">
+      <a class="icon-btn" href="#home" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
+      <div class="coll-head"><h1 id="collTitle">Wishes at Drumheller</h1><span id="collCount"></span></div>
+      <a class="icon-btn" href="#map" aria-label="Other wish spots on campus"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Whose coins">
+      <button type="button" role="tab" id="tabMine" aria-selected="false" aria-controls="grid">Your coins</button>
+      <button type="button" role="tab" id="tabAll" aria-selected="true" aria-controls="grid">All coins</button>
+    </div>
+    <div class="themes" role="group" aria-label="Filter by theme" id="themes"></div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+    <p class="fine">Coins you toss are saved on this phone. Coins marked Example are samples.</p>
+  </section>
+
+  <!-- 8 · VIEW A COIN -->
+  <section class="screen light pad scroll" id="s-view" hidden aria-labelledby="viewTitle">
+    <header class="topbar">
+      <a class="icon-btn" href="#coll" aria-label="Back to the collection"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+      <h1 id="viewTitle" style="font-size:18px">Coin</h1>
+      <button class="icon-btn" type="button" id="viewShare" aria-label="Share this coin"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+    </header>
+    <div class="view-coin">
+      <img class="coin" id="viewCoin" alt="">
+      <button class="pill" type="button" id="flipBtn"><svg aria-hidden="true"><use href="#i-flip"/></svg><span>Flip the coin</span></button>
+    </div>
+    <div class="wish-card" style="margin-top:12px"><p id="viewWish"></p><p class="by" id="viewBy"></p></div>
+    <div class="meta-row" style="margin-top:12px">
+      <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Drumheller Fountain</span>
+      <span><svg aria-hidden="true"><use href="#i-cal"/></svg><span id="viewDate"></span></span>
+    </div>
+    <button class="pill" type="button" id="sameBtn" aria-pressed="false" style="justify-content:center;width:100%;min-height:48px;margin-top:12px"><svg aria-hidden="true"><use href="#i-star" id="sameStar" fill="none"/></svg><span id="sameLabel">I wish this too</span></button>
+    <div class="grow" style="min-height:16px"></div>
+    <a class="btn ink" href="#wish" data-new>Make a wish of your own</a>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

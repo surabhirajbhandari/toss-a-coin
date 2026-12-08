@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placard · Toss a Coin at Drumheller Fountain</title>
+<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,500;9..40,700&display=swap">
+<style>
+  /* A printable sign for the fountain. Print on letter paper, portrait, with background graphics on. */
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E9E7F0;font-family:"DM Sans",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sign{width:min(100vw,7.5in);aspect-ratio:7.5/10;padding:.55in;display:flex;flex-direction:column;gap:.22in;background:#1D1F3F;color:#fff;border-radius:.3in;border:.08in solid #3B3767}
+  .eyebrow{margin:0;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#C9C3E6}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#D9F24C}
+  h1{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,7.4vw,58px);line-height:1.02;letter-spacing:-.02em}
+  h1 mark{background:#D9F24C;color:#1C2033;padding:0 8px;border-radius:8px}
+  .lede{margin:0;font-size:clamp(16px,2.9vw,22px);line-height:1.4;color:#E4E0F5}
+  .coins{display:flex;align-items:center;justify-content:center;gap:4%;padding:.12in 0}
+  .coins img{width:17%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+  .coins img:nth-child(2n){transform:translateY(10px) rotate(8deg)}
+  .coins img:nth-child(3){transform:rotate(-6deg)}
+  .note{margin:-4px 0 0;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:clamp(20px,3.4vw,26px);color:#D9F24C}
+  .scan{margin-top:auto;display:flex;align-items:center;gap:6%;padding:.22in;border-radius:.24in;background:#fff;color:#1C2033}
+  .scan img{width:34%;flex:none}
+  .scan h2{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(20px,3.8vw,30px);line-height:1.05}
+  .scan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:clamp(13px,2.3vw,17px)}
+  .scan li::before{content:"✓";font-weight:700;color:#5E8A12;margin-right:8px}
+  .url{margin:10px 0 0;font-size:12px;color:#545A6E;overflow-wrap:anywhere}
+  .more{margin:0;font-size:14px;color:#C9C3E6}
+  @page{size:letter portrait;margin:.5in}
+  @media print{body{background:none;min-height:0}.sign{width:7.5in}}
+</style>
+</head>
+<body>
+  <main class="sign">
+    <p class="eyebrow">UNIVERSITY OF WASHINGTON <i></i> DRUMHELLER FOUNTAIN</p>
+    <h1>Make a <mark>wish</mark> and leave your mark.</h1>
+    <p class="lede">Toss a digital coin into the fountain and read the wishes others have left here.</p>
+    <div class="coins" aria-hidden="true">
+      <img src="assets/coin-silver.svg" alt=""><img src="assets/coin-gold.svg" alt=""><img src="assets/coin-lilac.svg" alt=""><img src="assets/coin-copper.svg" alt="">
+    </div>
+    <p class="note">Every coin carries someone’s wish.</p>
+    <section class="scan">
+      <img src="assets/qr.svg" alt="QR code that opens the Toss a Coin website">
+      <div>
+        <h2>Scan with your phone camera</h2>
+        <ul><li>No app to download</li><li>Takes about a minute</li><li>Leaves nothing on the fountain</li></ul>
+        <p class="url">surabhirajbhandari.github.io/toss-a-coin</p>
+      </div>
+    </section>
+    <p class="more">More wish spots coming soon: The Quad · Suzzallo Library</p>
+  </main>
+</body>
+</html>
