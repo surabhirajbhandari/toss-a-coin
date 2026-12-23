@@ -19,7 +19,7 @@ const Fountain = (() => {
     g.fillStyle = r; g.fillRect(0, 0, 64, 64);
     return (dabs[rgb] = c);
   }
-  const WHITE = '255,255,255', SHADE = '122,112,170', PEACH = '255,206,178', AQUA = '170,230,226';
+  const WHITE = '255,255,255', SHADE = '122,112,170', PEACH = '240,214,200', AQUA = '190,214,220';
   const stamp = (g, img, x, y, rx, ry, a) => { if (a <= .01) return; g.globalAlpha = a; g.drawImage(img, x - rx, y - ry, rx * 2, ry * 2); };
 
   /* Light on the pond: long dabs that brighten and slide, larger and sparser nearer the viewer. */
@@ -34,7 +34,7 @@ const Fountain = (() => {
         const x = (i + h) * step + Math.sin(t * .5 + h * 20) * (4 + near * 14);
         const wink = Math.sin(t * (.7 + h2) + h * 40) * .5 + .5;
         const mid = Math.exp(-(((x - CX) / 130) ** 2)) * (near < .45 ? 1 : .4);
-        const a = wink * wink * (.16 + mid * .42) * (1 - near * .72);
+        const a = wink * wink * (.12 + mid * .3) * (1 - near * .72);
         stamp(g, mid > .45 ? white : near < .28 ? peach : aqua, x, y, (7 + h2 * 22) * (.6 + near * 1.6), .8 + near * 2.6, a);
       }
     }
@@ -119,7 +119,7 @@ const Fountain = (() => {
     const white = dab(WHITE), gust = .75 + .25 * Math.sin(t * .23);
     for (let i = 0; i < 26; i++) {
       const p = frac(t * .11 + i / 26), s = hash(i + 60);
-      stamp(g, white, CX + 4 + p * 118 * gust + (s - .5) * 26, CY - COLUMN * (.98 - s * .26) + p * p * 74 - p * 12, 10 + p * 38, 8 + p * 25, .2 * Math.min(1, p * 7) * (1 - p) ** 1.3);
+      stamp(g, white, CX + 4 + p * 110 * gust + (s - .5) * 26, CY - COLUMN * (.98 - s * .26) + p * p * 74 - p * 12, 10 + p * 38, 8 + p * 25, .2 * Math.min(1, p * 7) * (1 - p) ** 1.3);
     }
   }
 

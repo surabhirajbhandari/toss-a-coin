@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261222a'; // bump with every asset change, here and in index.html
+const V = '?v=20261222b'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -194,7 +194,7 @@ const World = (() => {
       home: { x: homeX, y: home },
       map: { x: homeX, y: Math.max(0, home - 150) },
       wish: { x, y: 880 },
-      camera: { x, y: wide ? 850 : CY - H * 0.3 / s },
+      camera: { x, y: 850 },
       toss: { x, y: CY - tossY() / s },
       done: { x, y: SURFACE + 24 / s },
       view: { x, y: SURFACE + 110 / s },
@@ -206,20 +206,20 @@ const World = (() => {
     if (top > -20) {
       g.globalAlpha = 1; g.beginPath(); g.moveTo(0, top + 3);
       for (let x = 0; x <= W + 12; x += 12) g.lineTo(x, top - 7 + Math.sin(x * 0.021 + t * 1.7) * 4 + Math.sin(x * 0.05 - t * 2.3) * 2);
-      g.lineTo(W, top + 3); g.fillStyle = '#4FA3A5'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.5; g.stroke();
+      g.lineTo(W, top + 3); g.fillStyle = '#3F7480'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.5; g.stroke();
     }
     for (let i = 0; i < 7; i++) { // shafts of last light
       const x = W * ((i + 0.5) / 7 + Math.sin(t * 0.13 + i * 2.1) * 0.05), w = W * (0.035 + hash(i) * 0.06), lean = W * 0.16, len = H * (0.7 + hash(i + 5) * 0.4);
-      const f = g.createLinearGradient(0, top, 0, top + len); f.addColorStop(0, 'rgba(255,226,200,.17)'); f.addColorStop(1, 'rgba(255,226,200,0)');
+      const f = g.createLinearGradient(0, top, 0, top + len); f.addColorStop(0, 'rgba(233,237,245,.09)'); f.addColorStop(1, 'rgba(255,226,200,0)');
       g.globalAlpha = 0.45 + 0.4 * Math.sin(t * 0.5 + i * 1.7); g.fillStyle = f;
       g.beginPath(); g.moveTo(x - w / 2, top); g.lineTo(x + w / 2, top); g.lineTo(x + w * 1.5 + lean, top + len); g.lineTo(x - w * 1.2 + lean, top + len); g.fill();
     }
-    const n = Math.round(W / 11);
+    const n = Math.round(W / 26);
     for (let i = 0; i < n; i++) { // other coins, too far down to read
       const wink = Math.max(0, Math.sin(t * (0.5 + hash(i) * 0.7) + i * 2.4)), y = top + H * (0.62 + hash(i + 40) * 0.95), r = 1.5 + hash(i + 80) * 3;
-      stamp(g, gold, hash(i + 20) * W, y, r * 1.9, r * 0.9, 0.16 + wink ** 6 * 0.84);
+      stamp(g, gold, hash(i + 20) * W, y, r * 1.9, r * 0.9, 0.14 + wink ** 6 * 0.4);
     }
-    for (let i = 0; i < 24; i++) { // bubbles
+    for (let i = 0; i < 10; i++) { // bubbles
       const p = frac(t * (0.035 + hash(i) * 0.03) + hash(i + 7)), r = 1 + hash(i + 3) * 2.6;
       g.globalAlpha = 0.5 * Math.sin(p * Math.PI); g.strokeStyle = '#DFF6F3'; g.lineWidth = 1;
       g.beginPath(); g.arc(hash(i + 11) * W + Math.sin(t * 0.9 + i) * 7, top + H * 1.25 * (1 - p), r, 0, Math.PI * 2); g.stroke();
@@ -352,9 +352,9 @@ $('#typeRow').addEventListener('submit', e => {
   $('#typeInput').value = ''; $('#typeRow').hidden = true; $('#textBtn').setAttribute('aria-expanded', 'false'); redrawInk();
 });
 $('#wishText').addEventListener('input', e => { draft.wish = e.target.value; $('#wishCount').textContent = `${draft.wish.length}/160`; });
-$('#shareWish').addEventListener('change', e => { draft.share = e.target.checked; });
+$('#shareWish').addEventListener('change', e => { draft.share = e.target.checked; $('#shareNote').hidden = draft.share; });
 $('#toToss').onclick = () => {
-  if (!draft.items.length) { toast('Sign or draw on your coin first. You can also type with Aa.'); if (!reduceMotion) $('#coinStage').animate([{ transform: 'none' }, { transform: 'rotate(-4deg) scale(1.03)' }, { transform: 'rotate(3deg) scale(1.03)' }, { transform: 'none' }], 420); return; }
+  if (!draft.items.length) { toast('Sign your coin first, or type with Aa'); if (!reduceMotion) $('#coinStage').animate([{ transform: 'none' }, { transform: 'rotate(-4deg) scale(1.03)' }, { transform: 'rotate(3deg) scale(1.03)' }, { transform: 'none' }], 420); return; }
   draft.wish = $('#wishText').value; draft.ready = true; coinCache.delete('draft:360');
   location.hash = camPref === null ? 'camera' : 'toss';
 };
@@ -378,7 +378,7 @@ function applyCam() {
   video.hidden = !on; World.hold(on); tossSec.classList.toggle('live', on);
   $('#camToggle').setAttribute('aria-pressed', String(on));
   $('#camLabel').textContent = on ? 'Camera on' : 'Camera off';
-  ring.classList.toggle('drag', on);
+  ring.classList.toggle('drag', on); ring.classList.toggle('off', !on); // only the real fountain needs aiming
   $('#aimText').hidden = !on;
   placeRing();
 }
@@ -392,7 +392,7 @@ async function camOn() {
     stream = s; video.srcObject = s; await video.play().catch(() => {});
   } catch (e) {
     stream = null; camPref = 'off';
-    if (current === 'toss') toast('Camera isn’t available, so you’ll see the drawn fountain instead.');
+    if (current === 'toss') toast('No camera, so here’s the drawn fountain');
   } finally { asking = false; }
   applyCam();
 }
@@ -417,10 +417,10 @@ ring.addEventListener('pointermove', e => {
 
 function enterToss() {
   tossed = false; ringMoved = false;
-  tc.style.transform = ''; tc.style.visibility = ''; ring.classList.remove('off');
+  tc.style.transform = ''; tc.style.visibility = '';
   tc.src = coinURL(draftCoin(), 360, false);
   $('#swipeHint').classList.remove('gone'); $('#tapToss').classList.remove('gone'); $('#tapToss').disabled = false;
-  const w = draft.wish.trim(); $('#wishChip').hidden = !w; $('#wishChip').textContent = w;
+  
   sizeFx();
   if (camPref === 'on') camOn(); else applyCam();
 }
@@ -466,7 +466,7 @@ function toss(power = 0.35) {
   if (reduceMotion) return land();
   buzz(12); fly(c, tx, ty, sec, power, land);
 }
-/* The coin's flight: a real arc, shrinking with distance and tumbling end over end, trailing a few sparks. */
+/* The coin's flight: a real arc, shrinking with distance and tumbling end over end. */
 function fly(c, tx, ty, sec, power, done) {
   const x0 = c.left + c.width / 2, y0 = c.top + c.height / 2, base = tc.offsetTop + tc.offsetHeight / 2 + $('.toss-foot').getBoundingClientRect().top, cx = innerWidth / 2;
   const peak = Math.min(y0 - sec.top - 90, sec.height * (0.3 + power * 0.14) + (y0 - ty) * 0.4), ms = 880 + power * 160, t0 = performance.now();
@@ -476,22 +476,19 @@ function fly(c, tx, ty, sec, power, done) {
     const p = Math.min(1, (now - t0) / ms), x = x0 + (tx - x0) * p, y = y0 + (ty - y0) * p - peak * 4 * p * (1 - p) * (1 - p * 0.35);
     const size = 1 - 0.88 * (1 - (1 - p) ** 1.8), spin = p * 360 * 3;
     tc.style.transform = `translate(${x - cx}px, ${y - base}px) perspective(600px) scale(${size}) rotateZ(${p * 40}deg) rotateX(${spin}deg)`;
-    if (p > 0.08) spark(x - sec.left, y - sec.top, size);
     if (p < 1) requestAnimationFrame(step); else { tc.style.boxShadow = ''; done(); }
   };
   requestAnimationFrame(step);
 }
 
-/* splash: a crown of water, a bead that jumps back up, ripples, and a flash of gold light */
+/* splash: a crown of water, a bead that jumps back up, and ripples */
 const fx = $('#fx'), fg = fx.getContext('2d');
-let drops = [], rings = [], flash = null, raf = 0, fxLast = 0;
+let drops = [], rings = [], raf = 0, fxLast = 0;
 function sizeFx() { const d = Math.min(2, devicePixelRatio || 1); fx.width = tossSec.clientWidth * d; fx.height = tossSec.clientHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
-function spark(x, y, size) { drops.push({ x: x + (Math.random() - 0.5) * 50 * size, y: y + (Math.random() - 0.5) * 50 * size, vx: 0, vy: 10, g: 60, floor: 1e5, r: 1 + Math.random() * 1.8, life: 0.45, age: 0, gold: true }); runFx(); }
 function splash(x, y, k) {
   k = Math.max(0.8, k);
   for (let i = 0; i < 5; i++) rings.push({ x, y, max: (34 + i * 30) * k, age: -i * 0.13, life: 1.25 });
   if (!reduceMotion) {
-    flash = { x, y, age: 0, r: 90 * k };
     for (let i = 0; i < 64; i++) { // the crown
       const a = i / 64 * Math.PI * 2 + Math.random() * 0.1, out = (38 + Math.random() * 60) * k, up = (150 + Math.random() * 130) * k;
       drops.push({ x: x + Math.cos(a) * 6 * k, y: y + Math.sin(a) * 1.5 * k, vx: Math.cos(a) * out, vy: -up + Math.sin(a) * 12, g: 760, floor: y + Math.sin(a) * 15 * k, r: (1.2 + Math.random() * 2.4) * k, life: 2, age: 0 });
@@ -503,9 +500,8 @@ function splash(x, y, k) {
 function runFx() {
   if (raf) return; fxLast = performance.now();
   const step = now => {
-    raf = 0; const dt = Math.min(0.05, (now - fxLast) / 1000), white = Fountain.dab('255,255,255'), gold = Fountain.dab('255,226,140');
+    raf = 0; const dt = Math.min(0.05, (now - fxLast) / 1000), white = Fountain.dab('255,255,255');
     fxLast = now; fg.globalAlpha = 1; fg.clearRect(0, 0, tossSec.clientWidth, tossSec.clientHeight);
-    if (flash) { flash.age += dt; const t = flash.age / 0.7; if (t >= 1) flash = null; else Fountain.stamp(fg, gold, flash.x, flash.y, flash.r * (0.5 + t), flash.r * (0.18 + t * 0.3), (1 - t) * 0.8); }
     rings = rings.filter(r => {
       r.age += dt; if (r.age < 0) return true; const t = r.age / r.life; if (t >= 1) return false; const e = 1 - (1 - t) ** 2;
       fg.globalAlpha = (1 - t) * 0.9; fg.strokeStyle = '#fff'; fg.lineWidth = 3 * (1 - t) + 0.5;
@@ -515,21 +511,19 @@ function runFx() {
       p.age += dt; if (p.age < 0) return true; if (p.age > p.life) return false;
       p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       if (p.vy > 0 && p.y > p.floor) { if (p.r > 2.4 && rings.length < 22) rings.push({ x: p.x, y: p.floor, max: 11, age: 0, life: 0.5 }); return false; }
-      Fountain.stamp(fg, p.gold ? gold : white, p.x, p.y, p.r * 1.5, p.r * (1.5 + Math.min(1.4, Math.abs(p.vy) / 220)), p.gold ? 1 - p.age / p.life : 0.95); return true;
+      Fountain.stamp(fg, white, p.x, p.y, p.r * 1.5, p.r * (1.5 + Math.min(1.4, Math.abs(p.vy) / 220)), 0.95); return true;
     });
-    if (rings.length || drops.length || flash) raf = requestAnimationFrame(step);
+    if (rings.length || drops.length) raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
 }
-function clearFx() { cancelAnimationFrame(raf); raf = 0; rings = []; drops = []; flash = null; fg.clearRect(0, 0, fx.width, fx.height); }
+function clearFx() { cancelAnimationFrame(raf); raf = 0; rings = []; drops = []; fg.clearRect(0, 0, fx.width, fx.height); }
 
 /* ---------- 6 · done ---------- */
 function enterDone() {
   const c = findCoin(lastCoinId);
   $('#doneCoin').src = coinURL(c);
-  $('#doneId').textContent = c.id; $('#doneDate').textContent = fmtDate(c.date);
-  $('#doneWish').textContent = !c.wish ? 'Silent' : c.priv ? 'Private' : 'Shared';
-  $('#doneNote').textContent = saved ? 'Your coin is resting at Drumheller. It’s kept in this browser, so you can come back and find it.' : 'Your coin is resting at Drumheller. This browser can’t keep it, so save a picture before you go.';
+  $('#doneNote').textContent = `Coin ${c.id}. ` + (saved ? 'Kept in this browser.' : 'Save a picture to keep it.');
 }
 $('#seeAll').addEventListener('click', () => { collTab = 'all'; theme = 'All'; });
 $('#saveCoin').onclick = () => saveKeepsake(findCoin(lastCoinId));
@@ -556,7 +550,7 @@ function keepsakeBlob(c) {
     let size = 80, lines; // the whole wish always fits
     do { g.font = `700 ${size}px Caveat, cursive`; lines = wish ? wrapLines(g, wish, W - 180) : [c.priv ? 'A private wish' : 'A silent wish']; size -= 6; } while (lines.length * size > 230 && size > 34);
     let y = 1150 - (lines.length - 1) * size * 0.5; lines.forEach(l => { g.fillText(l, W / 2, y, W - 120); y += size + 4; });
-    g.fillStyle = '#F4A08C'; g.font = '700 34px "Bricolage Grotesque", sans-serif'; g.fillText('Drumheller Fountain, ' + fmtDate(c.date), W / 2, 1302);
+    g.fillStyle = '#E9EDF5'; g.font = '700 34px "Bricolage Grotesque", sans-serif'; g.fillText('Drumheller Fountain, ' + fmtDate(c.date), W / 2, 1302);
     return new Promise(res => cv.toBlob(res, 'image/png'));
   });
 }
@@ -583,10 +577,10 @@ async function shareCoin(c) {
 let collTab = 'all', theme = 'All';
 $('#tabMine').onclick = () => { collTab = 'mine'; renderColl(true); };
 $('#tabAll').onclick = () => { collTab = 'all'; renderColl(true); };
-const EMPTY_COIN = '<svg viewBox="0 0 210 120" aria-hidden="true"><g fill="none" stroke="#DDE6F2" stroke-linecap="round"><ellipse cx="105" cy="98" rx="96" ry="15" stroke-opacity=".35" stroke-width="1.5"/><ellipse cx="105" cy="98" rx="62" ry="9" stroke-opacity=".6" stroke-width="1.5"/><circle cx="105" cy="52" r="43" stroke-width="2.5" stroke-dasharray="1 8"/><path d="M83 55c5-15 13-15 12-4-1 10 8 6 12-1 3-6 8-5 6 2-1 6 7 4 13-3" stroke="#F4A08C" stroke-width="3"/></g></svg>';
-function emptyState(title, text, ...more) {
+const EMPTY_COIN = '<svg viewBox="0 0 210 120" aria-hidden="true"><g fill="none" stroke="#DDE6F2" stroke-linecap="round"><ellipse cx="105" cy="98" rx="96" ry="15" stroke-opacity=".35" stroke-width="1.5"/><ellipse cx="105" cy="98" rx="62" ry="9" stroke-opacity=".6" stroke-width="1.5"/><circle cx="105" cy="52" r="43" stroke-width="2.5" stroke-dasharray="1 8"/><path d="M83 55c5-15 13-15 12-4-1 10 8 6 12-1 3-6 8-5 6 2-1 6 7 4 13-3" stroke="#DDE6F2" stroke-width="3"/></g></svg>';
+function emptyState(title, ...more) {
   const box = el('div', { class: 'empty' }); box.innerHTML = EMPTY_COIN;
-  box.append(el('h2', { text: title }), el('p', { text }), el('a', { class: 'btn lime', href: '#wish', 'data-new': '', text: 'Make a wish' }), ...more); return box;
+  box.append(el('h2', { text: title }), el('a', { class: 'btn main', href: '#wish', 'data-new': '', text: 'Make a wish' }), ...more); return box;
 }
 const TILTS = [-7, 5, 9, -4, -10, 6, 3];
 function coinCard(c, i) {
@@ -599,7 +593,7 @@ function coinCard(c, i) {
     el('img', { src: coinURL(c, 360), alt: '', style: `rotate:${TILTS[i % 7]}deg` }),
     el('span', { class: 'slip' },
       el('span', { class: 'w' + (shown ? '' : ' quiet'), text: words }),
-      el('span', { class: 'd' }, el('b', { text: fresh ? who + ', just tossed' : who }), fmtDate(c.date))));
+      el('span', { class: 'd' }, fresh ? 'Just tossed' : who)));
 }
 function renderColl(settle) {
   for (const [id, on] of [['#tabMine', collTab === 'mine'], ['#tabAll', collTab === 'all']]) { $(id).setAttribute('aria-selected', String(on)); $(id).tabIndex = on ? 0 : -1; }
@@ -610,10 +604,10 @@ function renderColl(settle) {
   let list = allCoins();
   if (collTab === 'mine') list = list.filter(c => c.mine); else if (theme !== 'All') list = list.filter(c => c.theme === theme);
   $('#collCount').textContent = list.length ? `${list.length} coin${list.length === 1 ? '' : 's'} resting here` : 'Nothing here yet';
-  $('#collCta').hidden = !list.length;
+  $('#collCta').hidden = !list.length; $('#fine').hidden = collTab !== 'mine' || !list.length;
   grid.replaceChildren(...(list.length ? list.map(coinCard) : [collTab === 'mine'
-    ? emptyState('None of these are yours yet', 'Write a wish, sign a coin and toss it in. It will be waiting here when you come back.')
-    : emptyState(`No ${theme === 'Seattle' ? theme : theme.toLowerCase()} wishes yet`, 'Yours could be the first one people find.', el('button', { class: 'link-btn', style: 'background:none;border:0;color:#fff;text-decoration:underline', type: 'button', text: 'Show all coins', onclick: () => { theme = 'All'; renderColl(true); $('#themes button').focus(); } }))]));
+    ? emptyState('No coins yet')
+    : emptyState(`No ${theme === 'Seattle' ? theme : theme.toLowerCase()} wishes yet`, el('button', { class: 'link-btn', style: 'background:none;border:0;color:#fff;text-decoration:underline', type: 'button', text: 'Show all coins', onclick: () => { theme = 'All'; renderColl(true); $('#themes button').focus(); } }))]));
   grid.classList.remove('settling'); if (settle && !reduceMotion) { void grid.offsetWidth; grid.classList.add('settling'); }
 }
 
@@ -627,7 +621,7 @@ function carry(node, from, ms = 620) {
 function setSide(back) {
   showingBack = back; $('#turn').classList.toggle('over', back);
   $('#viewCoin').setAttribute('aria-hidden', String(back)); $('#viewBack').setAttribute('aria-hidden', String(!back));
-  $('#flipBtn span').textContent = back ? 'Show the front' : 'Flip the coin';
+  $('#flipBtn').setAttribute('aria-pressed', String(back));
 }
 function enterView(id) {
   const c = findCoin(id); viewing = c; setSide(false);
@@ -635,10 +629,9 @@ function enterView(id) {
   const img = $('#viewCoin'); img.src = coinURL(c, 720); img.alt = c.mine ? 'Your coin' : `${c.sig || 'A visitor'}’s coin`;
   $('#viewBack').src = backURL(c, 720); $('#viewBack').alt = `Back of the coin: tossed at Drumheller Fountain, ${fmtDate(c.date)}`;
   const shown = publicWish(c), w = $('#viewWish');
-  w.textContent = c.priv && !c.mine ? 'This wish is private.' : shown || 'A silent wish. Nothing written.';
+  w.textContent = c.priv && !c.mine ? 'This wish is private.' : shown || 'A silent wish.';
   w.className = shown ? '' : 'quiet';
-  $('#viewBy').textContent = c.mine ? (c.priv ? 'You (only you can read this)' : 'You') : c.sig || 'A visitor';
-  $('#viewDate').textContent = fmtDate(c.date);
+  $('#viewBy').textContent = `${c.mine ? (c.priv ? 'You, private' : 'You') : c.sig || 'A visitor'}, ${fmtDate(c.date)}`;
   $('#sameBtn').hidden = !!c.mine; syncSame();
   carry($('#turn'), flyFrom); flyFrom = null;
 }
@@ -662,7 +655,7 @@ $('#motionBtn').onclick = () => {
 };
 
 /* ---------- 2 · map ---------- */
-$$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon} is coming soon. Drumheller Fountain is open now.`)));
+$$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon} is coming soon`)));
 
 /* ---------- navigation ---------- */
 const SCREENS = { home: '#s-home', map: '#s-map', wish: '#s-wish', camera: '#s-camera', toss: '#s-toss', done: '#s-done', coll: '#s-coll', view: '#s-view' };
@@ -694,7 +687,7 @@ function route() {
   if (prev === 'toss') { camOff(); clearFx(); }
   swap(prev && $(SCREENS[prev]), sec);
   World.go(name, prev === null);
-  if (name === 'wish') { syncPickers(); redrawBase(); redrawInk(); $('#wishText').value = draft.wish; $('#wishCount').textContent = `${draft.wish.length}/160`; $('#shareWish').checked = draft.share; }
+  if (name === 'wish') { syncPickers(); redrawBase(); redrawInk(); $('#wishText').value = draft.wish; $('#wishCount').textContent = `${draft.wish.length}/160`; $('#shareWish').checked = draft.share; $('#shareNote').hidden = draft.share; }
   if (name === 'camera') $('#readyCoin').src = coinURL(draftCoin(), 360, false);
   if (name === 'toss') enterToss();
   if (name === 'done') enterDone();
