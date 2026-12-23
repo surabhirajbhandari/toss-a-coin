@@ -4,54 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Placard · Toss a Coin at Drumheller Fountain</title>
-<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg">
+<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg?v=20261222b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400..800&display=swap">
 <style>
-  /* A printable sign for the fountain. Print on letter paper, portrait, with background graphics on. */
+  /* A printable sign for the fountain. Print on letter paper, portrait, with background graphics on.
+     Everything is sized from the sign's own width (cqw), so the screen preview matches the print. */
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E9E7F0;font-family:"DM Sans",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sign{width:min(100vw,7.5in);aspect-ratio:7.5/10;padding:.55in;display:flex;flex-direction:column;gap:.22in;background:#1D1F3F;color:#fff;border-radius:.3in;border:.08in solid #3B3767}
-  .eyebrow{margin:0;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#C9C3E6}
-  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#D9F24C}
-  h1{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,7.4vw,58px);line-height:1.02;letter-spacing:-.02em}
-  h1 mark{background:#D9F24C;color:#1C2033;padding:0 8px;border-radius:8px}
-  .lede{margin:0;font-size:clamp(16px,2.9vw,22px);line-height:1.4;color:#E4E0F5}
-  .coins{display:flex;align-items:center;justify-content:center;gap:4%;padding:.12in 0}
-  .coins img{width:17%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-  .coins img:nth-child(2n){transform:translateY(10px) rotate(8deg)}
-  .coins img:nth-child(3){transform:rotate(-6deg)}
-  .note{margin:-4px 0 0;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:clamp(20px,3.4vw,26px);color:#D9F24C}
-  .scan{margin-top:auto;display:flex;align-items:center;gap:6%;padding:.22in;border-radius:.24in;background:#fff;color:#1C2033}
-  .scan img{width:34%;flex:none}
-  .scan h2{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(20px,3.8vw,30px);line-height:1.05}
-  .scan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:clamp(13px,2.3vw,17px)}
-  .scan li::before{content:"✓";font-weight:700;color:#5E8A12;margin-right:8px}
-  .url{margin:10px 0 0;font-size:12px;color:#545A6E;overflow-wrap:anywhere}
-  .more{margin:0;font-size:14px;color:#C9C3E6}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#C9D1E0;font-family:Figtree,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .frame{container-type:inline-size;width:min(100vw,7.5in)}
+  .sign{position:relative;display:flex;flex-direction:column;height:133.2cqw;padding:5.5cqw;overflow:hidden;border-radius:3cqw;background:#1B1E45;color:#fff}
+  canvas{position:absolute;left:0;top:0;width:100cqw;height:96cqw}
+  .sign>*:not(canvas){position:relative}
+  h1,h2{margin:0;font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;font-weight:680;font-stretch:92%;letter-spacing:-.02em}
+  h1{font-size:12cqw;line-height:1}
+  .where{margin:0 0 2cqw;font-size:2.7cqw;font-weight:700}
+  .scan{margin-top:auto;display:flex;align-items:center;gap:4.5cqw;padding:3.4cqw;border-radius:2.4cqw;background:#F7F8FC;color:#1B1E45}
+  .scan img{flex:none;width:32cqw}
+  .scan h2{font-size:6.2cqw;line-height:1}
+  .scan p{margin:2cqw 0;font-size:3.1cqw;line-height:1.4}
+  .url{margin:1.6cqw 0 0!important;font-size:1.9cqw!important;color:#50567A}
   @page{size:letter portrait;margin:.5in}
-  @media print{body{background:none;min-height:0}.sign{width:7.5in}}
+  @media print{body{display:block;min-height:0;background:none}.frame{width:7.5in}}
 </style>
 </head>
 <body>
+  <div class="frame">
   <main class="sign">
-    <p class="eyebrow">UNIVERSITY OF WASHINGTON <i></i> DRUMHELLER FOUNTAIN</p>
-    <h1>Make a <mark>wish</mark> and leave your mark.</h1>
-    <p class="lede">Toss a digital coin into the fountain and read the wishes others have left here.</p>
-    <div class="coins" aria-hidden="true">
-      <img src="assets/coin-silver.svg" alt=""><img src="assets/coin-gold.svg" alt=""><img src="assets/coin-lilac.svg" alt=""><img src="assets/coin-copper.svg" alt="">
-    </div>
-    <p class="note">Every coin carries someone’s wish.</p>
+    <canvas id="scene" width="1500" height="1440" role="img" aria-label="Drumheller Fountain at dusk with brick campus halls and Mt. Rainier behind it"></canvas>
+    <p class="where">University of Washington, Drumheller Fountain</p>
+    <h1>Make a wish and leave your mark</h1>
     <section class="scan">
       <img src="assets/qr.svg" alt="QR code that opens the Toss a Coin website">
       <div>
         <h2>Scan with your phone camera</h2>
-        <ul><li>No app to download</li><li>Takes about a minute</li><li>Leaves nothing on the fountain</li></ul>
+        <p>No app. About a minute.<br>Nothing left on the fountain.</p>
         <p class="url">surabhirajbhandari.github.io/toss-a-coin</p>
       </div>
     </section>
-    <p class="more">More wish spots coming soon: The Quad · Suzzallo Library</p>
   </main>
+  </div>
+  <script src="fountain.js?v=20261222b"></script>
+  <script>
+    const scene = new Image();
+    scene.onload = () => {
+      const g = document.getElementById('scene').getContext('2d');
+      Fountain.picture(g, scene, 1500, 1440, 2.35, 750, 1125);
+      const fade = g.createLinearGradient(0, 1180, 0, 1440); fade.addColorStop(0, 'rgba(27,30,69,0)'); fade.addColorStop(1, '#1B1E45');
+      g.fillStyle = fade; g.fillRect(0, 1180, 1500, 260);
+    };
+    scene.src = 'assets/scene.svg?v=20261222b';
+  </script>
 </body>
 </html>
