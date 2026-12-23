@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Placard · Toss a Coin at Drumheller Fountain</title>
-<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg?v=20261222a">
+<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg?v=20261222b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400..800&display=swap">
@@ -17,16 +17,14 @@
   .sign{position:relative;display:flex;flex-direction:column;height:133.2cqw;padding:5.5cqw;overflow:hidden;border-radius:3cqw;background:#1B1E45;color:#fff}
   canvas{position:absolute;left:0;top:0;width:100cqw;height:96cqw}
   .sign>*:not(canvas){position:relative}
-  h1,h2{margin:0;font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;font-weight:780;font-stretch:80%;letter-spacing:-.015em}
-  h1{font-size:14.6cqw;line-height:.93}
+  h1,h2{margin:0;font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;font-weight:680;font-stretch:92%;letter-spacing:-.02em}
+  h1{font-size:12cqw;line-height:1}
   .where{margin:0 0 2cqw;font-size:2.7cqw;font-weight:700}
   .scan{margin-top:auto;display:flex;align-items:center;gap:4.5cqw;padding:3.4cqw;border-radius:2.4cqw;background:#F7F8FC;color:#1B1E45}
   .scan img{flex:none;width:32cqw}
   .scan h2{font-size:6.2cqw;line-height:1}
-  .scan p{margin:1.6cqw 0;font-size:2.75cqw;line-height:1.35}
-  .scan ul{margin:0;padding:0;list-style:none;font-size:2.6cqw;font-weight:700;line-height:1.55}
+  .scan p{margin:2cqw 0;font-size:3.1cqw;line-height:1.4}
   .url{margin:1.6cqw 0 0!important;font-size:1.9cqw!important;color:#50567A}
-  .more{margin:2.6cqw 0 0;font-size:2.1cqw;color:#DDE6F2}
   @page{size:letter portrait;margin:.5in}
   @media print{body{display:block;min-height:0;background:none}.frame{width:7.5in}}
 </style>
@@ -41,15 +39,13 @@
       <img src="assets/qr.svg" alt="QR code that opens the Toss a Coin website">
       <div>
         <h2>Scan with your phone camera</h2>
-        <p>Toss a digital coin into the fountain and read the wishes others have left here.</p>
-        <ul><li>No app to download</li><li>Takes about a minute</li><li>Leaves nothing on the fountain</li></ul>
+        <p>No app. About a minute.<br>Nothing left on the fountain.</p>
         <p class="url">surabhirajbhandari.github.io/toss-a-coin</p>
       </div>
     </section>
-    <p class="more">More wish spots coming soon: The Quad and Suzzallo Library</p>
   </main>
   </div>
-  <script src="fountain.js?v=20261222a"></script>
+  <script src="fountain.js?v=20261222b"></script>
   <script>
     const scene = new Image();
     scene.onload = () => {
@@ -58,7 +54,7 @@
       const fade = g.createLinearGradient(0, 1180, 0, 1440); fade.addColorStop(0, 'rgba(27,30,69,0)'); fade.addColorStop(1, '#1B1E45');
       g.fillStyle = fade; g.fillRect(0, 1180, 1500, 260);
     };
-    scene.src = 'assets/scene.svg?v=20261222a';
+    scene.src = 'assets/scene.svg?v=20261222b';
   </script>
 </body>
 </html>
