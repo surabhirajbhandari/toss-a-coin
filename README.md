@@ -30,9 +30,10 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 The look is called *Last Light*: Drumheller at dusk, with the brick halls, the firs and Rainier behind a wide teal pond.
 
 - **One continuous place.** Every screen looks at a different height of the same scene. You start at the skyline, move down to the water to sign your coin, toss it, then sink to the pond floor where the collection rests.
-- **Paper for words.** Writing and reading happen on pale paper so the text is easy to read outdoors. Lime marks only the main action.
+- **Paper for words.** Writing and reading happen on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
 - **Motion you can stop.** The landing screen has a pause button for the water. With reduced motion turned on, the fountain is a still picture and screens change instantly.
 - **Changing assets.** Bump `?v=` in `index.html`, `placard.html` and the `V` constant in `app.js` whenever a file changes.
+- **Few words.** Each screen has one title, one main action, and no more than a line or two of explanation.
 
 ## Notes on this prototype
 
