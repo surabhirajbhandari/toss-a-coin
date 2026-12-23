@@ -12,7 +12,7 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 - **Write a wish and sign your coin on one screen.** Draw or sign with your finger, add typed text, pick from 6 pen colours and 4 coin finishes, and undo.
 - **Toss it into the real fountain.** The camera turns on only for the toss, after a screen that explains why. Drag the ring onto the water, then swipe up. Nothing is recorded. You can also toss into the drawn fountain without the camera.
 - **See it land.** You get a coin number, the date, and a picture of your coin and wish to save or share.
-- **Read everyone's wishes.** Coins rest on the pond floor, each on its own slip, with "Your coins" and "All coins" tabs and theme filters (School, Family, Seattle, Career). Flip any coin, and tap "I wish this too".
+- **Read everyone's wishes.** Coins rest on the pond floor, each on its own slip, with "Your coins" and "All coins" tabs. Flip any coin, and tap "I wish this too".
 - **Visit other wish spots.** A campus map shows Drumheller Fountain (open now) and two coming spots: The Quad and Suzzallo Library.
 
 ## How the usability findings shaped this version

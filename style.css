@@ -182,10 +182,6 @@ h1:focus{outline:none}
 .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;border-radius:2px;background:var(--peach);transform:scaleX(0);transition:transform .3s var(--out)}
 .tabs [aria-selected="true"]{color:#fff}
 .tabs [aria-selected="true"]::after{transform:none}
-.themes{display:flex;gap:var(--s2);margin:var(--s3) calc(var(--side)*-1) 0;padding:4px var(--side);overflow-x:auto;scrollbar-width:none}
-.themes::-webkit-scrollbar{display:none}
-.themes button{flex:none;min-width:48px;height:44px;padding:0 14px;border-radius:22px;border:0;background:none;color:#fff;font-weight:600}
-.themes [aria-pressed="true"]{background:var(--mist);color:var(--indigo)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s4);align-items:start;padding:var(--s5) 0 var(--s6)}
 .find{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;padding:0;border:0;background:none;text-align:center;border-radius:14px}
 .find img{position:relative;width:min(80%,170px);margin-bottom:-26px;filter:drop-shadow(0 12px 12px rgba(8,12,36,.5));transition:transform .4s var(--out)}
@@ -282,7 +278,6 @@ h1:focus{outline:none}
   .coll-head h1{font-size:52px}
   .filters{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);border-bottom:1px solid var(--hair)}
   .tabs{border:0}.tabs button{height:60px}
-  .themes{margin:0;padding:var(--s2) 4px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s6) var(--s5);padding:var(--s6) 0}
   .find img{width:180px;max-width:86%}
   .slip .w{font-size:24px}
@@ -292,7 +287,7 @@ h1:focus{outline:none}
   .view-paper blockquote{font-size:44px}
 }
 @media (hover:hover){
-  .icon-btn:hover,.chip-btn:hover,.tool:hover,.themes button:not([aria-pressed="true"]):hover{background:rgba(20,22,58,.86)}
+  .icon-btn:hover,.chip-btn:hover,.tool:hover{background:rgba(20,22,58,.86)}
   .btn.ink:hover{background:#2A2E66}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

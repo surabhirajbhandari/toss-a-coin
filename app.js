@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261222b'; // bump with every asset change, here and in index.html
+const V = '?v=20261223a'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -24,7 +24,7 @@ const DOODLES = { // drawn on a 200 x 200 coin
   smile: 'M126 80 A26 26 0 1 1 74 80 A26 26 0 1 1 126 80 M88 86 Q100 98 112 86 M91 72 L91 74 M109 72 L109 74',
   mountain: 'M56 102 L88 60 L104 82 L116 70 L144 102',
 };
-const THEMES = ['All', 'School', 'Family', 'Seattle', 'Career'];
+// Not shown anywhere now. Still saved with each coin so the saved format stays the same.
 const THEME_WORDS = {
   School: /\b(exams?|class(es)?|quarter|midterms?|finals?|grad\w*|stud\w*|research|thesis|phd|degree|gpa|school|course\w*|professor|lab)\b/i,
   Family: /\b(mom|dad|mum|mother|father|grandma|grandpa|grand\w+|family|sister|brother|parents?|aunt|uncle|cousin|niece|nephew|kids?)\b/i,
@@ -525,7 +525,7 @@ function enterDone() {
   $('#doneCoin').src = coinURL(c);
   $('#doneNote').textContent = `Coin ${c.id}. ` + (saved ? 'Kept in this browser.' : 'Save a picture to keep it.');
 }
-$('#seeAll').addEventListener('click', () => { collTab = 'all'; theme = 'All'; });
+$('#seeAll').addEventListener('click', () => { collTab = 'all'; });
 $('#saveCoin').onclick = () => saveKeepsake(findCoin(lastCoinId));
 $('#shareCoin').onclick = () => shareCoin(findCoin(lastCoinId));
 
@@ -574,13 +574,13 @@ async function shareCoin(c) {
 }
 
 /* ---------- 7 · collection ---------- */
-let collTab = 'all', theme = 'All';
+let collTab = 'all';
 $('#tabMine').onclick = () => { collTab = 'mine'; renderColl(true); };
 $('#tabAll').onclick = () => { collTab = 'all'; renderColl(true); };
 const EMPTY_COIN = '<svg viewBox="0 0 210 120" aria-hidden="true"><g fill="none" stroke="#DDE6F2" stroke-linecap="round"><ellipse cx="105" cy="98" rx="96" ry="15" stroke-opacity=".35" stroke-width="1.5"/><ellipse cx="105" cy="98" rx="62" ry="9" stroke-opacity=".6" stroke-width="1.5"/><circle cx="105" cy="52" r="43" stroke-width="2.5" stroke-dasharray="1 8"/><path d="M83 55c5-15 13-15 12-4-1 10 8 6 12-1 3-6 8-5 6 2-1 6 7 4 13-3" stroke="#DDE6F2" stroke-width="3"/></g></svg>';
-function emptyState(title, ...more) {
+function emptyState(title) {
   const box = el('div', { class: 'empty' }); box.innerHTML = EMPTY_COIN;
-  box.append(el('h2', { text: title }), el('a', { class: 'btn main', href: '#wish', 'data-new': '', text: 'Make a wish' }), ...more); return box;
+  box.append(el('h2', { text: title }), el('a', { class: 'btn main', href: '#wish', 'data-new': '', text: 'Make a wish' })); return box;
 }
 const TILTS = [-7, 5, 9, -4, -10, 6, 3];
 function coinCard(c, i) {
@@ -597,17 +597,12 @@ function coinCard(c, i) {
 }
 function renderColl(settle) {
   for (const [id, on] of [['#tabMine', collTab === 'mine'], ['#tabAll', collTab === 'all']]) { $(id).setAttribute('aria-selected', String(on)); $(id).tabIndex = on ? 0 : -1; }
-  const grid = $('#grid'), box = $('#themes'); grid.setAttribute('aria-labelledby', collTab === 'mine' ? 'tabMine' : 'tabAll');
-  if (!box.children.length) box.append(...THEMES.map(t => el('button', { type: 'button', text: t, onclick: () => { theme = t; renderColl(true); } })));
-  $$('button', box).forEach((b, i) => b.setAttribute('aria-pressed', String(THEMES[i] === theme)));
-  box.hidden = collTab !== 'all';
+  const grid = $('#grid'); grid.setAttribute('aria-labelledby', collTab === 'mine' ? 'tabMine' : 'tabAll');
   let list = allCoins();
-  if (collTab === 'mine') list = list.filter(c => c.mine); else if (theme !== 'All') list = list.filter(c => c.theme === theme);
+  if (collTab === 'mine') list = list.filter(c => c.mine);
   $('#collCount').textContent = list.length ? `${list.length} coin${list.length === 1 ? '' : 's'} resting here` : 'Nothing here yet';
   $('#collCta').hidden = !list.length; $('#fine').hidden = collTab !== 'mine' || !list.length;
-  grid.replaceChildren(...(list.length ? list.map(coinCard) : [collTab === 'mine'
-    ? emptyState('No coins yet')
-    : emptyState(`No ${theme === 'Seattle' ? theme : theme.toLowerCase()} wishes yet`, el('button', { class: 'link-btn', style: 'background:none;border:0;color:#fff;text-decoration:underline', type: 'button', text: 'Show all coins', onclick: () => { theme = 'All'; renderColl(true); $('#themes button').focus(); } }))]));
+  grid.replaceChildren(...(list.length ? list.map(coinCard) : [emptyState('No coins yet')]));
   grid.classList.remove('settling'); if (settle && !reduceMotion) { void grid.offsetWidth; grid.classList.add('settling'); }
 }
 
