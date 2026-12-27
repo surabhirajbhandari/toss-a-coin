@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261226b'; // bump with every asset change, here and in index.html
+const V = '?v=20261226c'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -214,6 +214,7 @@ const publicWish = c => (c.priv && !c.mine) ? '' : c.wish;
 /* ---------- the world behind the screens ----------
    A single tall place. Each screen looks at a different height of it, and moving between screens moves the view. */
 const PLAIN_PLACES = new Set(['map', 'wish', 'camera', 'coll', 'view']); // one flat colour; the fountain shows only where you meet it
+const WHITE_PLACES = new Set(['wish', 'camera']);
 const World = (() => {
   const land = $('#land'), deep = $('#deep'), water = $('#water'), g = water.getContext('2d');
   const { CX, CY, SURFACE, stamp, dab, hash, frac } = Fountain;
@@ -299,6 +300,7 @@ const World = (() => {
   function wake() { if (!raf && !document.hidden && !held && (move || (!paused && !plain))) raf = requestAnimationFrame(tick); }
   function go(name, jump) {
     place = name; plain = PLAIN_PLACES.has(name); $('#world').classList.toggle('plain', plain);
+    if (plain) $('#world').classList.toggle('white', WHITE_PLACES.has(name)); $('meta[name=theme-color]').content = WHITE_PLACES.has(name) ? '#FFFFFF' : '#0F3D2E';
     if (name === 'home') { const was = s; measure(); if (was !== s) jump = true; }
     const to = view(name); last = performance.now();
     if (jump || reduceMotion) { cam = to; move = null; render(); }
@@ -701,37 +703,12 @@ async function shareCoin(c) {
 let collTab = 'all';
 $('#tabMine').onclick = () => { collTab = 'mine'; renderColl(true); };
 $('#tabAll').onclick = () => { collTab = 'all'; renderColl(true); };
-/* Envelopes: each coin sits in its own, with its own paper, flap and bow. A coin keeps the same envelope every visit. */
-const ENVELOPES = [
-  { paper: '#FFF1E3', fold: '#EBD3BF', liner: '#E6A79B', bow: '#B3202C', dark: '#7D0F1A', flap: 0, tie: 0 },
-  { paper: '#C5D6E6', fold: '#A3B9CE', liner: '#F4F8FC', bow: '#1B1E45', dark: '#0C0E2A', flap: 1, tie: 1 },
-  { paper: '#F4C6C1', fold: '#DDA29D', liner: '#FFF1EA', bow: '#FFF8F0', dark: '#D9C3B4', flap: 2, tie: 2 },
-  { paper: '#C8D5BC', fold: '#A7B898', liner: '#F8F4E4', bow: '#2F5B45', dark: '#1B3A2B', flap: 0, tie: 1 },
-  { paper: '#D8B58C', fold: '#BC956A', liner: '#F7E8D2', bow: '#FFF1E3', dark: '#D8BFA6', flap: 1, tie: 0 },
-  { paper: '#DACDEC', fold: '#BBAAD4', liner: '#FFFFFF', bow: '#C08A2B', dark: '#8A5E14', flap: 2, tie: 1 },
-  { paper: '#262A5C', fold: '#171A40', liner: '#E8B9A8', bow: '#EBC4B4', dark: '#C4917E', flap: 0, tie: 2 },
-];
-const FLAPS = [ // the open flap behind the coin, and the edge of the pocket in front of it
-  ['M12 84L92 12Q100 5 108 12L188 84Z', 'M10 80L92 122Q100 126 108 122L190 80'],
-  ['M12 84C20 30 60 8 100 8S180 30 188 84Z', 'M10 80C40 128 160 128 190 80'],
-  ['M12 84L40 22Q44 14 53 14H147Q156 14 160 22L188 84Z', 'M10 80L54 112Q58 115 64 115H136Q142 115 146 112L190 80'],
-];
-const loop = (d, fold) => ['', 'scale(-1 1)'].map(m => `<g transform="${m}"><path d="${d}" fill="var(--b)"/><path d="${fold}" fill="var(--bd)"/></g>`).join('');
-const TIES = [
-  // full loops, swallowtail ends
-  '<path d="M-3 3C-7 18-16 28-25 38L-12 36-8 47C-1 34 3 20 4 3ZM3 3C7 18 16 28 25 38L12 36 8 47C1 34-3 20-4 3Z" fill="var(--bd)"/>' + loop('M0 0C-8-20-38-28-43-9C-46 9-16 14 0 0Z', 'M-4-1C-14-10-28-15-34-8C-31-1-14 3-4-1Z') + '<rect x="-7" y="-7" width="14" height="14" rx="5" fill="var(--b)" stroke="var(--bd)"/>',
-  // slim loops, long trailing ends
-  '<path d="M-1 2C-12 16-18 30-34 42L-27 47C-12 36-4 20 3 4ZM1 2C10 18 14 34 28 50L36 46C22 32 14 16 5 2Z" fill="var(--b)" stroke="var(--bd)" stroke-width=".7"/>' + loop('M0 0C-14-16-44-20-48-10C-50 2-20 8 0 0Z', 'M-6-1C-18-8-34-12-39-8C-36-3-18 1-6-1Z') + '<circle r="6" fill="var(--b)" stroke="var(--bd)"/>',
-  // a double bow
-  loop('M0 0C-6-24-28-36-35-24C-39-12-16 0 0 0Z', 'M-5-5C-11-17-22-26-28-21C-28-14-15-7-5-5Z') + loop('M0 0C-14-10-44-10-46 3C-44 17-14 14 0 0Z', 'M-6 1C-18-4-34-3-37 3C-33 9-17 7-6 1Z') + '<path d="M-3 4L-13 34-5 31 0 38 3 5ZM3 4L13 34 5 31 0 38-3 5Z" fill="var(--b)" stroke="var(--bd)" stroke-width=".7"/><circle r="6.5" fill="var(--b)" stroke="var(--bd)"/>',
-];
-const envelopeOf = c => { const i = SAMPLES.findIndex(x => x.id === c.id), n = i >= 0 ? i : 5 + mine.findIndex(x => x.id === c.id); return ENVELOPES[((n % 7) + 7) % 7]; };
-function envelope(e, inside) {
-  const [flap, edge] = FLAPS[e.flap], art = (cls, body) => { const h = document.createElement('template'); h.innerHTML = `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true">${body}</svg>`; return h.content.firstChild; };
-  return el('span', { class: 'env', style: `--b:${e.bow};--bd:${e.dark}` },
-    art('env-back', `<path d="${flap}" fill="${e.paper}"/><path d="${flap}" fill="${e.liner}" transform="translate(100 84) scale(.87 .84) translate(-100 -84)"/><rect x="10" y="78" width="180" height="40" fill="${e.fold}"/>`),
-    inside,
-    art('env-front', `<path d="${edge}V186Q190 194 182 194H18Q10 194 10 186Z" fill="${e.paper}"/><path d="M12 192L88 134M188 192L112 134" stroke="${e.fold}" stroke-width="1.6"/><path d="${edge}" fill="none" stroke="${e.fold}" stroke-width="2"/><path d="M10 143H190V153H10Z" fill="var(--b)"/><path d="M10 151.500H190V153H10Z" fill="var(--bd)"/><g transform="translate(100 148)">${TIES[e.tie]}</g>`));
+/* Envelopes: linen, starry and lace. Each is a photo in two layers, so the coin sits between the back and the pocket. A coin keeps the same one every visit. */
+const ENVELOPES = ['linen', 'stars', 'lace'];
+const envelopeOf = c => { const i = SAMPLES.findIndex(x => x.id === c.id); return ENVELOPES[(i >= 0 ? i : [...String(c.id)].reduce((n, ch) => n + ch.charCodeAt(0), 0)) % 3]; };
+function envelope(name, inside) {
+  const layer = side => el('img', { class: 'env-' + side, src: `assets/env-${name}-${side}.webp${V}`, alt: '', draggable: 'false' });
+  return el('span', { class: 'env' }, layer('back'), inside, layer('front'));
 }
 function emptyState(title) {
   const box = el('div', { class: 'empty' });
@@ -744,13 +721,13 @@ function coinCard(c, i) {
   return el('button', {
     type: 'button', class: 'find' + (fresh ? ' new' : ''), 'data-id': c.id, style: `--i:${Math.min(i, 9)}`,
     onclick: e => { // the coin slides out of its envelope, then travels to the next screen
-      const img = $('img', e.currentTarget), open = () => { flyFrom = img.getBoundingClientRect(); location.hash = 'view/' + c.id; };
+      const img = $('.in', e.currentTarget), open = () => { flyFrom = img.getBoundingClientRect(); location.hash = 'view/' + c.id; };
       if (reduceMotion) return open(); if (img.dataset.out) return; img.dataset.out = '1';
       const a = img.animate([{ transform: 'none' }, { transform: 'translateY(-42%) scale(1.06)' }], { duration: 240, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' });
       a.onfinish = () => { open(); setTimeout(() => { a.cancel(); delete img.dataset.out; }, 300); };
     },
   },
-    envelope(envelopeOf(c), el('img', { src: coinURL(c, 360), alt: '', style: `rotate:${TILTS[i % 7]}deg` })),
+    envelope(envelopeOf(c), el('img', { class: 'in', src: coinURL(c, 360), alt: '', style: `rotate:${TILTS[i % 7]}deg` })),
     el('span', { class: 'slip' },
       el('span', { class: 'w' + (shown ? '' : ' quiet'), text: words }),
       el('span', { class: 'd' }, fresh ? 'Just tossed' : who)));

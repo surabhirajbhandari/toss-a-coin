@@ -12,7 +12,7 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 - **Write a wish and engrave your coin on one screen.** Draw or sign with your finger, add typed text, and watch it being engraved into the metal. Pick from 4 metals behind the "Coin colors" button. Undo any time.
 - **Toss it into the real fountain.** The camera turns on only for the toss, after a screen that explains why. Drag the ring onto the water, then swipe up. Nothing is recorded. You can also toss into the drawn fountain without the camera.
 - **See it land.** You get a coin number, the date, and a picture of your coin and wish to save or share.
-- **Read everyone's wishes.** Each coin sits in its own envelope tied with a bow, with "Your coins" and "All coins" tabs. Flip any coin, and tap "I wish this too".
+- **Read everyone's wishes.** Each coin sits in an envelope, with "Your coins" and "All coins" tabs. Flip any coin, and tap "I wish this too".
 - **Visit other wish spots.** A campus map shows Drumheller Fountain (open now) and two coming spots: The Quad and Suzzallo Library.
 
 ## How the usability findings shaped this version
@@ -27,12 +27,12 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 
 ## How the design works
 
-Drumheller at dusk where you meet the fountain, and one plain, dark green everywhere you make or read. Titles are in 42dot Sans, sentences in Alan Sans and handwriting in Kapakana.
+Drumheller at dusk where you meet the fountain, and plain pages everywhere else: white while you make your coin, dark green while you read. Titles are in 42dot Sans, sentences in Alan Sans and handwriting in Kapakana.
 
-- **Scenery only where it matters.** The fountain shows on the first screen, the toss and the landing. Every other screen is flat green, so the coin is the only decoration.
+- **Scenery only where it matters.** The fountain shows on the first screen, the toss and the landing. Every other screen is flat white or green, so the coin is the only decoration.
 - **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coin faces are plain to leave room for them. Coins saved earlier are shown the same way.
-- **Envelopes.** Seven papers, three flaps and three bows, drawn in SVG by `app.js`. A coin keeps the same envelope each visit.
-- **Paper for words.** Writing and reading happen on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
+- **Envelopes.** Linen, starry and lace, cut from photos Surabhi chose (`assets/env-*.webp`). Each has a back and a pocket layer, so the coin sits inside. A coin keeps the same envelope each visit.
+- **Paper for words.** You write on a taped, torn scrapbook page and read on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
 - **Motion you can stop.** Tap the fountain on the landing screen to pause the water. Keyboard and screen reader users get a pause button for it. With reduced motion turned on, the fountain is a still picture and screens change instantly.
 - **Changing assets.** Bump `?v=` in `index.html`, `placard.html` and the `V` constant in `app.js` whenever a file changes.
 - **Few words.** Each screen has one title, one main action, and no more than a line or two of explanation.
