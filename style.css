@@ -11,7 +11,6 @@
   --display:"42dot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"42dot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --text:"Alan Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --hand:"Kapakana","Snell Roundhand","Segoe Script",cursive;
   --side:20px; --top:calc(env(safe-area-inset-top,0px) + 12px); --bottom:calc(env(safe-area-inset-bottom,0px) + 16px);
   --out:cubic-bezier(.2,.75,.25,1);
 }
@@ -145,14 +144,14 @@ h1:focus{outline:none}
 .scrap{position:relative;flex:1 0 auto;display:flex;margin:var(--s2) 2px var(--s1);filter:drop-shadow(0 5px 8px rgba(60,44,12,.22))}
 .scrap::before{content:"";position:absolute;inset:-6px 0 0 -2px;rotate:-1.8deg;background:repeating-linear-gradient(90deg,rgba(44,107,82,.34) 0 9px,transparent 9px 18px),repeating-linear-gradient(rgba(44,107,82,.34) 0 9px,transparent 9px 18px),#F4F8F3}
 .scrap::after{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,100% 0,100.0% calc(100% - 1.4px),96.4% calc(100% - 2.4px),93.6% calc(100% - 0.4px),91.0% calc(100% - 5.5px),88.7% calc(100% - 4.6px),84.8% calc(100% - 3.2px),82.0% calc(100% - 1.0px),78.8% calc(100% - 1.3px),77.2% calc(100% - 5.0px),74.0% calc(100% - 4.8px),70.1% calc(100% - 1.9px),67.9% calc(100% - 4.4px),65.3% calc(100% - 5.3px),61.1% calc(100% - 3.6px),59.1% calc(100% - 3.0px),55.4% calc(100% - 2.8px),52.3% calc(100% - 5.6px),50.6% calc(100% - 3.3px),46.7% calc(100% - 5.5px),44.2% calc(100% - 5.3px),41.7% calc(100% - 3.1px),38.1% calc(100% - 3.6px),35.2% calc(100% - 1.0px),32.0% calc(100% - 4.9px),28.7% calc(100% - 0.3px),26.7% calc(100% - 1.7px),23.6% calc(100% - 2.8px),20.3% calc(100% - 6.0px),17.2% calc(100% - 2.5px),14.2% calc(100% - 3.8px),11.4% calc(100% - 2.1px),9.2% calc(100% - 1.9px),6.0% calc(100% - 5.4px),2.3% calc(100% - 0.4px),0.0% calc(100% - 1.4px))} /* the white fibres a tear leaves */
-.page{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:var(--s1);padding:20px var(--s4) 20px;background:#FBF4E4 url(assets/paper.webp?v=20261226c) 0 0/240px;clip-path:polygon(0 0,100% 0,100.0% calc(100% - 9.6px),97.2% calc(100% - 6.4px),93.8% calc(100% - 6.1px),91.1% calc(100% - 5.3px),88.6% calc(100% - 10.4px),86.0% calc(100% - 9.4px),83.1% calc(100% - 5.1px),79.1% calc(100% - 10.8px),76.9% calc(100% - 7.5px),74.2% calc(100% - 8.7px),71.1% calc(100% - 6.8px),67.2% calc(100% - 7.7px),64.1% calc(100% - 7.3px),62.5% calc(100% - 7.0px),58.0% calc(100% - 5.3px),55.4% calc(100% - 9.7px),52.7% calc(100% - 6.7px),49.4% calc(100% - 10.9px),46.9% calc(100% - 6.2px),43.4% calc(100% - 5.3px),40.6% calc(100% - 9.1px),37.7% calc(100% - 5.2px),35.3% calc(100% - 6.5px),33.1% calc(100% - 5.7px),29.5% calc(100% - 9.6px),26.3% calc(100% - 10.9px),23.5% calc(100% - 6.5px),20.4% calc(100% - 5.2px),17.5% calc(100% - 6.5px),15.3% calc(100% - 10.0px),11.8% calc(100% - 5.2px),8.4% calc(100% - 6.5px),5.4% calc(100% - 6.4px),3.5% calc(100% - 5.9px),0.0% calc(100% - 5.3px))}
+.page{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:var(--s1);padding:20px var(--s4) 20px;background:#FBF4E4 url(assets/paper.webp?v=20261226d) 0 0/240px;clip-path:polygon(0 0,100% 0,100.0% calc(100% - 9.6px),97.2% calc(100% - 6.4px),93.8% calc(100% - 6.1px),91.1% calc(100% - 5.3px),88.6% calc(100% - 10.4px),86.0% calc(100% - 9.4px),83.1% calc(100% - 5.1px),79.1% calc(100% - 10.8px),76.9% calc(100% - 7.5px),74.2% calc(100% - 8.7px),71.1% calc(100% - 6.8px),67.2% calc(100% - 7.7px),64.1% calc(100% - 7.3px),62.5% calc(100% - 7.0px),58.0% calc(100% - 5.3px),55.4% calc(100% - 9.7px),52.7% calc(100% - 6.7px),49.4% calc(100% - 10.9px),46.9% calc(100% - 6.2px),43.4% calc(100% - 5.3px),40.6% calc(100% - 9.1px),37.7% calc(100% - 5.2px),35.3% calc(100% - 6.5px),33.1% calc(100% - 5.7px),29.5% calc(100% - 9.6px),26.3% calc(100% - 10.9px),23.5% calc(100% - 6.5px),20.4% calc(100% - 5.2px),17.5% calc(100% - 6.5px),15.3% calc(100% - 10.0px),11.8% calc(100% - 5.2px),8.4% calc(100% - 6.5px),5.4% calc(100% - 6.4px),3.5% calc(100% - 5.9px),0.0% calc(100% - 5.3px))}
 .tape{position:absolute;z-index:2;left:50%;top:-13px;width:104px;height:26px;margin-left:-52px;rotate:-2.5deg;background:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 5px,transparent 5px 12px),rgba(233,168,150,.82);clip-path:polygon(0 0,3% 12%,0 25%,3% 37%,0 50%,3% 62%,0 75%,3% 87%,0 100%,100% 100%,97% 87%,100% 75%,97% 62%,100% 50%,97% 37%,100% 25%,97% 12%,100% 0)}
 .star{position:absolute;z-index:2;right:22px;bottom:20px;width:20px;height:20px;rotate:14deg;background:linear-gradient(135deg,#C79A4B,#8A6326);clip-path:polygon(50% 0,62% 36%,100% 37%,69% 59%,80% 96%,50% 74%,20% 96%,31% 59%,0 37%,38% 36%);pointer-events:none}
 .two-s{right:46px;bottom:14px;width:12px;height:12px;rotate:-12deg}
 .lbl{display:flex;justify-content:space-between;align-items:baseline}
 .lbl label{font-weight:750;font-size:var(--t3)}
 .count{font-size:var(--t1);color:#6A5A3C;font-variant-numeric:tabular-nums}
-.lined{flex:1 1 72px;width:100%;min-height:72px;max-height:252px;resize:none;padding:0 2px;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 35px,#B9A67F 35px 36px) local;font-family:var(--hand);font-weight:400;font-size:29px;line-height:36px;color:#2B2115}
+.lined{flex:1 1 72px;width:100%;min-height:72px;max-height:252px;resize:none;padding:0 2px;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 35px,#B9A67F 35px 36px) local;font-family:var(--text);font-weight:450;font-size:19px;line-height:36px;color:#2B2115}
 .lined::placeholder{color:#756546;opacity:1}
 .lined:focus-visible{outline:none;background-image:repeating-linear-gradient(transparent 0 34px,var(--green) 34px 36px)} /* writing: the ruled lines turn green */
 .switch-row{display:flex;align-items:center;gap:var(--s3);min-height:52px;cursor:pointer}
@@ -219,7 +218,7 @@ h1:focus{outline:none}
 .env .env-front{filter:drop-shadow(0 -1px 2px rgba(50,34,8,.35))}
 .find:hover .in,.find:focus-visible .in{transform:translateY(-9%)}
 .slip{display:flex;flex-direction:column;gap:var(--s1);width:100%;padding:0 var(--s1)}
-.slip .w{font-family:var(--hand);font-size:25px;line-height:1.08;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;padding:0 2px}
+.slip .w{font-family:var(--text);font-weight:500;font-size:16px;line-height:1.3;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;padding:0 2px}
 .slip .d{font-family:var(--text);font-size:var(--t1);line-height:1.3;color:var(--main)}
 .settling .find{animation:settle .7s calc(var(--i)*55ms + .12s) var(--out) both}
 @keyframes settle{from{opacity:0;transform:translateY(-46px)}}
@@ -239,7 +238,7 @@ h1:focus{outline:none}
 .turn .back,.turn.over{transform:rotateY(180deg)}
 .turn::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 20px 34px rgba(8,12,36,.55);transform:translateZ(-1px)}
 .view-paper{display:flex;flex-direction:column;gap:var(--s3)}
-.view-paper blockquote{font-family:var(--hand);font-weight:400;font-size:38px;line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.view-paper blockquote{font-family:var(--text);font-weight:500;font-size:26px;line-height:1.28;text-wrap:balance;overflow-wrap:anywhere}
 .view-paper .quiet{color:var(--ink-2)}
 .by{margin-bottom:var(--s2);color:var(--ink-2)}
 #sameBtn[aria-pressed="true"]{background:#FFE1D6;border-color:var(--brick)}
@@ -266,7 +265,7 @@ h1:focus{outline:none}
   #tossCoin{width:96px;height:96px}
   .toss-foot{gap:var(--s1);bottom:calc(env(safe-area-inset-bottom,0px) + 2px)}
   .view-paper{gap:var(--s2);padding-top:var(--s4)}
-  .view-paper blockquote{font-size:33px}
+  .view-paper blockquote{font-size:23px}
 }
 @media (max-width:365px){.coin-stage{width:52vw}}
 
@@ -309,11 +308,11 @@ h1:focus{outline:none}
   .filters{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);border-bottom:1px solid var(--hair)}
   .tabs{border:0}.tabs button{height:60px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s6) var(--s5);padding:var(--s6) 0}
-  .slip .w{font-size:28px}
+  .slip .w{font-size:17px}
   .coll-cta{align-self:center;width:300px}
   .turn{width:min(32vw,52vh,460px)}
   #s-view .topbar{gap:var(--s4);justify-content:flex-start}
-  .view-paper blockquote{font-size:50px}
+  .view-paper blockquote{font-size:32px}
 }
 @media (min-width:820px) and (max-height:559px){
   .home-panel{align-items:flex-start;text-align:left;max-width:46vw;margin:auto 0;gap:var(--s2)}

@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261226c'; // bump with every asset change, here and in index.html
+const V = '?v=20261226d'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -673,9 +673,9 @@ function keepsakeBlob(c) {
     g.save(); g.shadowColor = 'rgba(8,12,36,.55)'; g.shadowBlur = 44; g.shadowOffsetY = 22; g.drawImage(coin, (W - 440) / 2, 520, 440, 440); g.restore();
     const wish = publicWish(c);
     g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    let size = 80, lines; // the whole wish always fits
-    do { g.font = `400 ${size}px Kapakana, cursive`; lines = wish ? wrapLines(g, wish, W - 180) : [c.priv ? 'A private wish' : 'A silent wish']; size -= 6; } while (lines.length * size > 230 && size > 34);
-    let y = 1150 - (lines.length - 1) * size * 0.5; lines.forEach(l => { g.fillText(l, W / 2, y, W - 120); y += size + 4; });
+    let size = 64, lines; // the whole wish always fits
+    for (;; size -= 4) { g.font = `500 ${size}px "Alan Sans", sans-serif`; lines = wish ? wrapLines(g, wish, W - 180) : [c.priv ? 'A private wish' : 'A silent wish']; if (lines.length * size * 1.25 <= 240 || size <= 32) break; }
+    let y = 1125 + size * 0.35 - (lines.length - 1) * size * 0.625; lines.forEach(l => { g.fillText(l, W / 2, y, W - 120); y += size * 1.25; });
     g.fillStyle = '#E9EDF5'; g.font = '700 34px "42dot Sans", sans-serif'; g.fillText('Drumheller Fountain, ' + fmtDate(c.date), W / 2, 1302);
     return new Promise(res => cv.toBlob(res, 'image/png'));
   });
@@ -838,7 +838,7 @@ addEventListener('hashchange', route);
 /* ---------- start ---------- */
 (async function start() {
   buildPickers();
-  const fonts = document.fonts ? Promise.all(['400 40px Kapakana', '800 40px "42dot Sans"', '400 20px "Alan Sans"'].map(f => document.fonts.load(f))) : Promise.resolve();
+  const fonts = document.fonts ? Promise.all(['400 40px Kapakana', '800 40px "42dot Sans"', '500 20px "Alan Sans"'].map(f => document.fonts.load(f))) : Promise.resolve();
   await Promise.all([
     Promise.race([fonts, sleep(2500)]).catch(() => {}),
     ...FINISHES.map(f => loadImage(f.src).then(i => { faces[f.k] = i; }).catch(() => {})),

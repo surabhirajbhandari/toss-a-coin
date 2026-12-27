@@ -27,7 +27,7 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 
 ## How the design works
 
-Drumheller at dusk where you meet the fountain, and plain pages everywhere else: white while you make your coin, dark green while you read. Titles are in 42dot Sans, sentences in Alan Sans and handwriting in Kapakana.
+Drumheller at dusk where you meet the fountain, and plain pages everywhere else: white while you make your coin, dark green while you read. Titles are in 42dot Sans, sentences and wishes in Alan Sans. Cursive (Kapakana) appears only as the name engraved on a coin.
 
 - **Scenery only where it matters.** The fountain shows on the first screen, the toss and the landing. Every other screen is flat white or green, so the coin is the only decoration.
 - **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coin faces are plain to leave room for them. Coins saved earlier are shown the same way.
