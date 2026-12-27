@@ -33,7 +33,8 @@ Drumheller at dusk where you meet the fountain, and plain pages everywhere else:
 - **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coins look like old struck metal (worn rim, beading, tarnish, fine scratches), with a plain middle to leave room for them. Coins saved earlier are shown the same way.
 - **Envelopes.** Linen, starry and lace, cut from photos Surabhi chose (`assets/env-*.webp`). Each has a back and a pocket layer, so the coin sits inside. A coin keeps the same envelope each visit.
 - **Paper for words.** You write on a taped, torn scrapbook page and read on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
-- **Motion you can stop.** Tap the fountain on the landing screen to pause the water. Keyboard and screen reader users get a pause button for it. With reduced motion turned on, the fountain is a still picture and screens change instantly.
+- **Water that answers.** Move a cursor or finger over the water, on the home and toss screens or underwater after a toss, and ripples follow it.
+- **Motion you can stop.** A pause button on the landing screen stops the water. With reduced motion turned on, the fountain is a still picture, ripples are off and screens change instantly.
 - **Changing assets.** Bump `?v=` in `index.html`, `placard.html` and the `V` constant in `app.js` whenever a file changes.
 - **Few words.** Each screen has one title, one main action, and no more than a line or two of explanation.
 
