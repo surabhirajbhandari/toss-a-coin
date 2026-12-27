@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#940C0C">
+<meta name="theme-color" content="#0F3D2E">
 <title>Toss a Coin · Drumheller Wishes</title>
 <meta name="description" content="Make a wish and leave your mark at UW's Drumheller Fountain. Toss a digital coin and read the wishes others have left here.">
 <meta property="og:title" content="Toss a Coin · Drumheller Wishes">
 <meta property="og:description" content="Make a wish and leave your mark. Toss a digital coin into Drumheller Fountain.">
-<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg?v=20261226a">
+<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg?v=20261226b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400..800&family=Alan+Sans:wght@400..700&family=Kapakana:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=20261226a">
+<link rel="stylesheet" href="style.css?v=20261226b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,7 +52,7 @@
     </header>
     <div class="home-panel">
       <h2>Make a wish. <br>Leave your mark.</h2>
-      <p>Write a wish, sign a coin, toss it in.</p>
+      <p>Write a wish, engrave a coin, toss it in.</p>
       <a class="btn main" href="#wish" data-new>Make a wish</a>
       <a class="link-btn" href="#coll">Read wishes</a>
     </div>
@@ -83,7 +83,7 @@
         </svg>
       </figure>
       <div class="spots">
-        <a class="spot live" href="#home"><span class="spot-ico"><img src="assets/coin-gold.svg?v=20261226a" alt=""></span><span class="spot-txt"><b>Drumheller Fountain</b></span><span class="tag">Open now</span></a>
+        <a class="spot live" href="#home"><span class="spot-ico"><img src="assets/coin-gold.svg?v=20261226b" alt=""></span><span class="spot-txt"><b>Drumheller Fountain</b></span><span class="tag">Open now</span></a>
         <button class="spot" type="button" data-soon="The Quad"><span class="spot-ico quad"><svg viewBox="0 0 24 24" fill="none" stroke="#9C2F55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C10 6 12 3.5 12 3.5s2 2.5 0 6.3M14.1 11.3c3.6-1.9 6 .2 6 .2s-1.7 2.8-5.9 1.9M13.3 14c2 3.6-.3 6-.3 6s-2.7-1.6-1.7-5.8M10.6 14c-2 3.6.3 6 .3 6M9.9 11.3C6.3 9.4 3.9 11.5 3.9 11.5s1.7 2.8 5.9 1.9"/></svg></span><span class="spot-txt"><b>The Quad</b></span><span class="tag">Soon</span></button>
         <button class="spot" type="button" data-soon="Suzzallo Library"><span class="spot-ico suzz"><svg viewBox="0 0 24 24" fill="none" stroke="#2F4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg></span><span class="spot-txt"><b>Suzzallo Library</b></span><span class="tag">Soon</span></button>
       </div>
@@ -98,7 +98,7 @@
         <p class="progress"><span class="sr-only">Steps 1 and 2 of 3</span><i class=on></i><i class=on></i><i></i></p>
         <span class="gap44"></span>
       </header>
-      <h1 id="wishTitle">Make a wish and sign your coin</h1>
+      <h1 id="wishTitle">Write down your wish and engrave it with love</h1>
       <div class="coin-row">
         <div class="rail" role="group" aria-label="Drawing tools">
           <button class="tool" type="button" id="undoBtn" aria-label="Undo"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
@@ -108,8 +108,8 @@
         <div class="coin-stage" id="coinStage">
           <canvas id="base" width="720" height="720" aria-hidden="true"></canvas>
           <canvas id="ink" width="720" height="720" role="img" aria-label="Your coin. Draw or sign on it with your finger, or use the Aa button to type on it."></canvas>
-          <canvas id="chips" width="720" height="720" aria-hidden="true"></canvas>
-          <span class="draw-here" id="drawHere"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 28 C 14 4 26 4 24 22 C 22 38 36 30 42 18 C 46 10 54 12 50 24 C 48 34 60 30 66 20 C 72 10 78 16 76 24 C 74 32 90 28 112 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>Draw or sign here</span>
+          <canvas id="glow" width="720" height="720" aria-hidden="true"></canvas>
+          <span class="draw-here" id="drawHere"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 28 C 14 4 26 4 24 22 C 22 38 36 30 42 18 C 46 10 54 12 50 24 C 48 34 60 30 66 20 C 72 10 78 16 76 24 C 74 32 90 28 112 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>Sign or doodle here</span>
         </div>
         <span class="gap44"></span>
       </div>
@@ -117,7 +117,6 @@
         <button class="chip-btn" type="button" id="colorBtn" aria-expanded="false" aria-controls="finishes"><img id="colorNow" alt="">Coin colors</button>
         <div class="tray" role="radiogroup" aria-label="Coin colors" id="finishes" hidden></div>
       </div>
-      <div class="markers"><span id="penLbl">Marker color</span><div class="pens" role="radiogroup" aria-labelledby="penLbl" id="pens"></div></div>
       <form class="type-row" id="typeRow" hidden>
         <label class="sr-only" for="typeInput">Text to put on your coin</label>
         <input id="typeInput" maxlength="14" placeholder="Type on your coin" autocomplete="off">
@@ -220,7 +219,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 </main>
 
-<script src="fountain.js?v=20261226a"></script>
-<script src="app.js?v=20261226a"></script>
+<script src="fountain.js?v=20261226b"></script>
+<script src="app.js?v=20261226b"></script>
 </body>
 </html>
