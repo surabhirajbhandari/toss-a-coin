@@ -9,10 +9,10 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 
 ## What you can do
 
-- **Write a wish and sign your coin on one screen.** Draw or sign with your finger, add typed text, pick from 6 pen colours and 4 coin finishes, and undo.
+- **Write a wish and sign your coin on one screen.** Draw or sign with your finger, add typed text, and watch it being engraved into the metal. Pick from 6 marker colours and, behind the "Coin colors" button, 4 metals. Undo any time.
 - **Toss it into the real fountain.** The camera turns on only for the toss, after a screen that explains why. Drag the ring onto the water, then swipe up. Nothing is recorded. You can also toss into the drawn fountain without the camera.
 - **See it land.** You get a coin number, the date, and a picture of your coin and wish to save or share.
-- **Read everyone's wishes.** Coins rest on the pond floor, each on its own slip, with "Your coins" and "All coins" tabs. Flip any coin, and tap "I wish this too".
+- **Read everyone's wishes.** Each coin sits in its own envelope tied with a bow, with "Your coins" and "All coins" tabs. Flip any coin, and tap "I wish this too".
 - **Visit other wish spots.** A campus map shows Drumheller Fountain (open now) and two coming spots: The Quad and Suzzallo Library.
 
 ## How the usability findings shaped this version
@@ -21,17 +21,19 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 | --- | --- |
 | The placard didn't say why to scan, and some people didn't trust the QR code | The placard leads with "Make a wish and leave your mark", names UW and Drumheller, and keeps the QR code large |
 | People didn't see how the coin and the wish connect, and the wish came last | Wish and coin are on one page: "Make a wish and sign your coin" |
-| People wanted more ways to personalise the coin | Bigger coin, pen colours, coin finishes, typed text, undo, smaller fountain mark |
+| People wanted more ways to personalise the coin | Bigger plain coin, engraved signature, marker colours, coin colours, typed text, undo |
 | The camera permission prompt came as a surprise | A camera screen explains what happens first, and there's always a no-camera option |
 | It wasn't clear the toss had worked | A clear "Your wish is in the fountain" screen with the coin number and save and share options |
 
 ## How the design works
 
-The look is called *Last Light*: Drumheller at dusk, with the brick halls, the firs and Rainier behind a wide teal pond.
+Drumheller at dusk where you meet the fountain, and one plain, deep red everywhere you make or read. Titles are in 42dot Sans, sentences in Alan Sans and handwriting in Kapakana.
 
-- **One continuous place.** Every screen looks at a different height of the same scene. You start at the skyline, move down to the water to sign your coin, toss it, then sink to the pond floor where the collection rests.
+- **Scenery only where it matters.** The fountain shows on the first screen, the toss and the landing. Every other screen is flat red, so the coin is the only decoration.
+- **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coin faces are plain to leave room for them. Coins saved earlier are shown the same way.
+- **Envelopes.** Seven papers, three flaps and three bows, drawn in SVG by `app.js`. A coin keeps the same envelope each visit.
 - **Paper for words.** Writing and reading happen on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
-- **Motion you can stop.** The landing screen has a pause button for the water. With reduced motion turned on, the fountain is a still picture and screens change instantly.
+- **Motion you can stop.** Tap the fountain on the landing screen to pause the water. Keyboard and screen reader users get a pause button for it. With reduced motion turned on, the fountain is a still picture and screens change instantly.
 - **Changing assets.** Bump `?v=` in `index.html`, `placard.html` and the `V` constant in `app.js` whenever a file changes.
 - **Few words.** Each screen has one title, one main action, and no more than a line or two of explanation.
 
