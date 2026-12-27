@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261227a'; // bump with every asset change, here and in index.html
+const V = '?v=20261227b'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -213,7 +213,7 @@ const publicWish = c => (c.priv && !c.mine) ? '' : c.wish;
 
 /* ---------- the world behind the screens ----------
    A single tall place. Each screen looks at a different height of it, and moving between screens moves the view. */
-const PLAIN_PLACES = new Set(['map', 'wish', 'camera', 'coll', 'view']); // one flat colour; the fountain shows only where you meet it
+const PLAIN_PLACES = new Set(['wish', 'camera', 'coll', 'view']); // one flat colour; the fountain shows only where you meet it
 const WHITE_PLACES = new Set(['wish', 'camera']);
 const World = (() => {
   const land = $('#land'), deep = $('#deep'), water = $('#water'), g = water.getContext('2d');
@@ -240,7 +240,6 @@ const World = (() => {
     const home = CY - homeY / s, x = W / 2;
     return {
       home: { x: homeX, y: home },
-      map: { x: homeX, y: Math.max(0, home - 150) },
       wish: { x, y: 880 },
       camera: { x, y: 850 },
       toss: { x, y: CY - tossY() / s },
@@ -848,11 +847,9 @@ $('#motionBtn').onclick = () => {
   $('#motionBtn use').setAttribute('href', still ? '#i-play' : '#i-pause');
 };
 
-/* ---------- 2 · map ---------- */
-$$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon} is coming soon`)));
 
 /* ---------- navigation ---------- */
-const SCREENS = { home: '#s-home', map: '#s-map', wish: '#s-wish', camera: '#s-camera', toss: '#s-toss', done: '#s-done', coll: '#s-coll', view: '#s-view' };
+const SCREENS = { home: '#s-home', wish: '#s-wish', camera: '#s-camera', toss: '#s-toss', done: '#s-done', coll: '#s-coll', view: '#s-view' };
 let current = null, collScroll = 0;
 const leaving = new Map();
 function swap(from, to) { // the old screen fades while the view moves; it can't be reached while it goes
@@ -887,7 +884,6 @@ function route() {
   if (name === 'done') enterDone();
   if (name === 'coll') { renderColl(!backFrom); sec.scrollTop = backFrom ? collScroll : 0; }
   if (name === 'view') { enterView(arg); sec.scrollTop = 0; }
-  if (name === 'map') sec.scrollTop = 0;
   const h = sec.querySelector('h1');
   const again = backFrom && $$('.find').find(b => b.dataset.id === backFrom.id);
   if (again) { again.focus({ preventScroll: true }); carry($('img', again), backFrom.box, 520); }

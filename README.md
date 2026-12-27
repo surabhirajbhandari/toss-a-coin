@@ -13,7 +13,6 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 - **Toss it into the real fountain.** The camera turns on only for the toss, after a screen that explains why. Drag the ring onto the water, then swipe up. Nothing is recorded. You can also toss into the drawn fountain without the camera.
 - **See it land.** You get a coin number, the date, and a picture of your coin and wish to save or share.
 - **Read everyone's wishes.** Each coin sits in an envelope, with "Your coins" and "All coins" tabs. Flip any coin, and tap "I wish this too".
-- **Visit other wish spots.** A campus map shows Drumheller Fountain (open now) and two coming spots: The Quad and Suzzallo Library.
 
 ## How the usability findings shaped this version
 
@@ -41,7 +40,6 @@ Drumheller at dusk where you meet the fountain, and plain pages everywhere else:
 ## Notes on this prototype
 
 - Coins you toss are saved in your browser (localStorage), so they stay on your phone and aren't shared with other visitors yet. Coins marked **Example** are samples.
-- Only Drumheller Fountain is live. The Quad and Suzzallo Library are shown as coming soon.
 - The camera needs HTTPS, which GitHub Pages provides. On a laptop, the site shows the drawn fountain.
 
 ## Run it locally
