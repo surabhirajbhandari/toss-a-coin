@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Placard · Toss a Coin at Drumheller Fountain</title>
-<link rel="icon" type="image/svg+xml" href="assets/coin-gold.svg?v=20261223a">
+<link rel="icon" type="image/png" href="assets/icon.png?v=20261226e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400..800&family=Alan+Sans:wght@400..700&display=swap">
 <style>
   /* A printable sign for the fountain. Print on letter paper, portrait, with background graphics on.
      Everything is sized from the sign's own width (cqw), so the screen preview matches the print. */
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#C9D1E0;font-family:Figtree,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#C9D1E0;font-family:"Alan Sans",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .frame{container-type:inline-size;width:min(100vw,7.5in)}
   .sign{position:relative;display:flex;flex-direction:column;height:133.2cqw;padding:5.5cqw;overflow:hidden;border-radius:3cqw;background:#1B1E45;color:#fff}
   canvas{position:absolute;left:0;top:0;width:100cqw;height:96cqw}
   .sign>*:not(canvas){position:relative}
-  h1,h2{margin:0;font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;font-weight:680;font-stretch:92%;letter-spacing:-.02em}
-  h1{font-size:12cqw;line-height:1}
+  h1,h2{margin:0;font-family:"42dot Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+  h1{font-size:10.4cqw;line-height:1.08}
   .where{margin:0 0 2cqw;font-size:2.7cqw;font-weight:700}
   .scan{margin-top:auto;display:flex;align-items:center;gap:4.5cqw;padding:3.4cqw;border-radius:2.4cqw;background:#F7F8FC;color:#1B1E45}
   .scan img{flex:none;width:32cqw}
-  .scan h2{font-size:6.2cqw;line-height:1}
+  .scan h2{font-size:5.3cqw;line-height:1.1}
   .scan p{margin:2cqw 0;font-size:3.1cqw;line-height:1.4}
   .url{margin:1.6cqw 0 0!important;font-size:1.9cqw!important;color:#50567A}
   @page{size:letter portrait;margin:.5in}
@@ -45,7 +45,7 @@
     </section>
   </main>
   </div>
-  <script src="fountain.js?v=20261223a"></script>
+  <script src="fountain.js?v=20261226e"></script>
   <script>
     const scene = new Image();
     scene.onload = () => {
@@ -54,7 +54,7 @@
       const fade = g.createLinearGradient(0, 1180, 0, 1440); fade.addColorStop(0, 'rgba(27,30,69,0)'); fade.addColorStop(1, '#1B1E45');
       g.fillStyle = fade; g.fillRect(0, 1180, 1500, 260);
     };
-    scene.src = 'assets/scene.svg?v=20261223a';
+    scene.src = 'assets/scene.svg?v=20261226e';
   </script>
 </body>
 </html>

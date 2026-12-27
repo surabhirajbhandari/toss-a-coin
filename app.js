@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261223a'; // bump with every asset change, here and in index.html
+const V = '?v=20261226e'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -12,12 +12,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- data ---------- */
 const FINISHES = [
-  { k: 'gold',   label: 'Gold',   src: 'assets/coin-gold.svg' + V,   ink: '#6E4E12' },
-  { k: 'silver', label: 'Silver', src: 'assets/coin-silver.svg' + V, ink: '#4F5566' },
-  { k: 'copper', label: 'Copper', src: 'assets/coin-copper.svg' + V, ink: '#6A3216' },
-  { k: 'lilac',  label: 'Lilac',  src: 'assets/coin-lilac.svg' + V,  ink: '#45307E' },
+  { k: 'gold',   label: 'Gold',   src: 'assets/coin-gold.webp' + V,   ink: '#35230A' },
+  { k: 'silver', label: 'Silver', src: 'assets/coin-silver.webp' + V, ink: '#2B2C31' },
+  { k: 'copper', label: 'Copper', src: 'assets/coin-copper.webp' + V, ink: '#33150A' },
+  { k: 'lilac',  label: 'Lilac',  src: 'assets/coin-lilac.webp' + V,  ink: '#271A42' },
 ];
-const PENS = [['Ink', '#1C2033'], ['White', '#FFFFFF'], ['Red', '#C8324F'], ['Blue', '#2F63C7'], ['Green', '#2E7D4F'], ['Purple', '#6B3FA0']];
 const DOODLES = { // drawn on a 200 x 200 coin
   star: 'M100 52 L107.1 70.3 L126.6 71.3 L111.4 83.7 L116.5 102.7 L100 92 L83.5 102.7 L88.6 83.7 L73.4 71.3 L92.9 70.3 Z',
   heart: 'M100 104 C62 82 72 50 100 68 C128 50 138 82 100 104 Z',
@@ -94,25 +93,74 @@ function strokeLine(g, S, it) {
     w = end[2];
   }
 }
+const textFont = (it, S) => `400 ${Math.round(it.size * 1.3 * S)}px Kapakana, "Snell Roundhand", cursive`;
 function drawItem(g, S, it) {
   if (it.t === 'line') strokeLine(g, S, it);
   else if (it.t === 'svg') { g.scale(S / 200, S / 200); g.lineWidth = it.w; g.stroke(new Path2D(it.d)); }
   else if (it.t === 'text') {
-    g.font = `700 ${Math.round(it.size * S)}px Caveat, "Bradley Hand", cursive`;
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(it.s, S / 2, it.y * S, S * 0.66);
+    g.font = textFont(it, S); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = S * 0.007; g.fillText(it.s, S / 2, it.y * S, S * 0.7); g.strokeText(it.s, S / 2, it.y * S, S * 0.7); // a hairline script needs a wider cut to show in metal
   }
 }
-function drawItems(g, S, items) {
+/* Cut marks into the metal. paint() draws the marks flat; light from the top left then shades the near wall of each groove and catches the far edge. */
+const PLAIN_INK = '#1C2033'; // bare metal. Coins made when there were marker colours keep them
+const inkOf = finish => (FINISHES.find(f => f.k === finish) || FINISHES[0]).ink;
+const layers = {};
+function layer(name, S) {
+  const c = layers[name] || (layers[name] = document.createElement('canvas'));
+  if (c.width !== S) c.width = c.height = S; else { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, S, S); }
+  return c;
+}
+function engrave(g, S, paint) {
+  const mask = layer('mask', S), m = mask.getContext('2d'), o = S * 0.0052;
+  m.save(); paint(m); m.restore();
+  const tint = (name, colour, cutX) => { // the marks in one colour; with cutX, only the sliver along one side
+    const c = layer(name, S), k = c.getContext('2d'); k.drawImage(mask, 0, 0);
+    if (cutX) { k.globalCompositeOperation = 'destination-out'; k.drawImage(mask, cutX, cutX); }
+    k.globalCompositeOperation = 'source-in'; k.fillStyle = colour; k.fillRect(0, 0, S, S); return c;
+  };
+  g.save();
+  g.globalAlpha = 0.5; g.drawImage(tint('lip', '#FFFFFF'), o * 0.8, o * 0.8);
+  g.globalAlpha = 0.9; g.drawImage(mask, 0, 0); // a little of the worn metal shows through
+  g.globalAlpha = 0.55; g.drawImage(tint('wall', '#1A0E04', o * 1.2), 0, 0);
+  g.globalAlpha = 0.2; g.drawImage(tint('glow', '#FFFFFF', -o), 0, 0);
+  g.restore();
+}
+/* Marks still being cut: item -> how far along it the tool has got, in coin widths. */
+const cuts = new Map();
+const lineLength = p => { let d = 0; for (let i = 1; i < p.length; i++) d += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return d; };
+function upTo(p, len) {
+  const out = [p[0]];
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1], b = p[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (d >= len) { const t = d ? len / d : 1; out.push(b.map((v, k) => (a[k] ?? 1) + (v - (a[k] ?? 1)) * t)); return out; }
+    out.push(b); len -= d;
+  }
+  return out;
+}
+function drawItems(g, S, items, finish, flat) {
   g.save();
   g.beginPath(); g.arc(S / 2, S / 2, S * 0.475, 0, Math.PI * 2); g.clip();
-  g.lineCap = g.lineJoin = 'round';
-  for (const it of items) for (const lip of [true, false]) { // a thin lip of light under each mark makes it look cut into the metal
-    g.save();
-    g.strokeStyle = g.fillStyle = lip ? (it.c === '#FFFFFF' ? 'rgba(40,28,20,.5)' : 'rgba(255,255,255,.6)') : it.c;
-    if (lip) g.translate(S * 0.0045, S * 0.0055);
-    drawItem(g, S, it);
-    g.restore();
+  const ink = inkOf(finish);
+  for (const it of items) if (cuts.has(it) && it.t === 'line') { // the scribed guide line, before the tool reaches it
+    g.save(); g.lineCap = g.lineJoin = 'round'; g.globalAlpha = 0.32; g.strokeStyle = g.fillStyle = ink; strokeLine(g, S, { ...it, w: it.w * 0.3 }); g.restore();
   }
+  engrave(g, S, m => {
+    m.lineCap = m.lineJoin = 'round';
+    if (flat) m.drawImage(flat, 0, 0);
+    for (const it of items) {
+      if (flat && !cuts.has(it)) continue;
+      m.save(); m.strokeStyle = m.fillStyle = it.c === PLAIN_INK ? ink : it.c;
+      const cut = cuts.get(it);
+      if (!cut) drawItem(m, S, it);
+      else if (it.t === 'line') { if (cut.at > 0) strokeLine(m, S, { ...it, pts: upTo(it.pts, cut.at) }); }
+      else { // typed words surface from left to right behind a soft edge
+        const x = (0.5 - cut.total / 2 + cut.at) * S, f = m.createLinearGradient(x - S * 0.09, 0, x, 0); f.addColorStop(0, ink); f.addColorStop(1, ink + '00');
+        m.strokeStyle = m.fillStyle = f; drawItem(m, S, it);
+      }
+      m.restore();
+    }
+  });
   g.restore();
 }
 const coinCache = new Map();
@@ -120,7 +168,7 @@ function coinURL(coin, size = 360, cache = true) {
   const key = coin.id + ':' + size;
   if (cache && coinCache.has(key)) return coinCache.get(key);
   const cv = document.createElement('canvas'); cv.width = cv.height = size;
-  const g = cv.getContext('2d'); drawFace(g, size, coin.finish); drawItems(g, size, coin.items || []);
+  const g = cv.getContext('2d'); drawFace(g, size, coin.finish); drawItems(g, size, coin.items || [], coin.finish);
   const url = cv.toDataURL('image/png');
   if (cache) coinCache.set(key, url);
   return url;
@@ -128,14 +176,11 @@ function coinURL(coin, size = 360, cache = true) {
 function backURL(coin, size = 460) {
   const cv = document.createElement('canvas'); cv.width = cv.height = size;
   const g = cv.getContext('2d'); drawFace(g, size, coin.finish);
-  const ink = (FINISHES.find(f => f.k === coin.finish) || FINISHES[0]).ink;
-  g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `700 ${size * 0.05}px Georgia, serif`;
-  g.fillText('TOSSED AT', size / 2, size * 0.36);
-  g.font = `800 ${size * 0.085}px "Bricolage Grotesque", sans-serif`;
-  g.fillText('Drumheller', size / 2, size * 0.46); g.fillText('Fountain', size / 2, size * 0.55);
-  g.font = `700 ${size * 0.05}px Georgia, serif`;
-  g.fillText(fmtDate(coin.date).toUpperCase(), size / 2, size * 0.66);
+  engrave(g, size, m => {
+    m.fillStyle = inkOf(coin.finish); m.textAlign = 'center'; m.textBaseline = 'middle';
+    const put = (s, y, px) => { m.font = `700 ${size * px}px "42dot Sans", sans-serif`; m.fillText(s, size / 2, size * y); };
+    put('Tossed at', 0.35, 0.05); put('Drumheller', 0.46, 0.095); put('Fountain', 0.56, 0.095); put(fmtDate(coin.date), 0.67, 0.05);
+  });
   return cv.toDataURL('image/png');
 }
 
@@ -168,18 +213,21 @@ const publicWish = c => (c.priv && !c.mine) ? '' : c.wish;
 
 /* ---------- the world behind the screens ----------
    A single tall place. Each screen looks at a different height of it, and moving between screens moves the view. */
+const PLAIN_PLACES = new Set(['map', 'wish', 'camera', 'coll', 'view']); // one flat colour; the fountain shows only where you meet it
+const WHITE_PLACES = new Set(['wish', 'camera']);
 const World = (() => {
   const land = $('#land'), deep = $('#deep'), water = $('#water'), g = water.getContext('2d');
   const { CX, CY, SURFACE, stamp, dab, hash, frac } = Fountain;
-  let W = 0, H = 0, s = 1, wide = false, homeX = 0, homeY = 0, place = 'home', cam = { x: 0, y: 0 }, move = null;
+  let W = 0, H = 0, s = 1, wide = false, plain = false, homeX = 0, homeY = 0, place = 'home', cam = { x: 0, y: 0 }, move = null;
   let raf = 0, last = 0, clock = 3, paused = reduceMotion, held = false;
 
   function measure() {
     W = innerWidth; H = innerHeight; wide = W >= 820;
-    homeX = wide ? W * 0.72 : W / 2;
+    const low = wide && H < 560; // a phone on its side: words left, fountain right
+    homeX = low ? W * 0.72 : W / 2;
     const panel = $('.home-panel');
-    homeY = wide ? H * 0.66 : (panel.offsetHeight ? panel.offsetTop : H - 318) - 58;
-    s = wide ? Math.min(2.8, Math.max(H / 640, W * 0.72 / 1190, 0.6)) : Math.max(0.62, Math.min(W / 375, (homeY - 88) / 218));
+    homeY = low ? H * 0.7 : (panel.offsetHeight ? panel.offsetTop : H - 318) - (wide ? 84 : 58);
+    s = low ? Math.max(0.6, homeX / 1190) : wide ? Math.min(2.8, Math.max((homeY - 96) / 268, W / 2380, 0.6)) : Math.max(0.62, Math.min(W / 375, (homeY - 88) / 218));
     const d = Math.min(wide ? 1.5 : 2, devicePixelRatio || 1);
     water.width = W * d; water.height = H * d;
     // the still scene is painted once, only as wide as this window needs
@@ -249,9 +297,11 @@ const World = (() => {
     last = now; if (!paused) clock += dt;
     render(); wake();
   }
-  function wake() { if (!raf && !document.hidden && !held && (move || !paused)) raf = requestAnimationFrame(tick); }
+  function wake() { if (!raf && !document.hidden && !held && (move || (!paused && !plain))) raf = requestAnimationFrame(tick); }
   function go(name, jump) {
-    place = name; if (name === 'home') { const was = s; measure(); if (was !== s) jump = true; }
+    place = name; plain = PLAIN_PLACES.has(name); $('#world').classList.toggle('plain', plain);
+    if (plain) $('#world').classList.toggle('white', WHITE_PLACES.has(name)); $('meta[name=theme-color]').content = WHITE_PLACES.has(name) ? '#FFFFFF' : '#0F3D2E';
+    if (name === 'home') { const was = s; measure(); if (was !== s) jump = true; }
     const to = view(name); last = performance.now();
     if (jump || reduceMotion) { cam = to; move = null; render(); }
     else if (Math.abs(to.y - cam.y) + Math.abs(to.x - cam.x) > 1) move = { from: cam, to, t0: last, ms: Math.min(1250, 700 + Math.abs(to.y - cam.y) * 0.7) };
@@ -267,10 +317,10 @@ const World = (() => {
 })();
 
 /* ---------- draft (the coin being made) ---------- */
-const draft = { finish: 'gold', pen: 0, items: [], history: [], wish: '', share: true, ready: false, tossed: false };
+const draft = { finish: 'gold', items: [], history: [], wish: '', share: true, ready: false, tossed: false };
 function resetDraft() {
-  Object.assign(draft, { finish: 'gold', pen: 0, items: [], history: [], wish: '', share: true, ready: false, tossed: false });
-  $('#wishText').value = ''; $('#shareWish').checked = true; $('#typeRow').hidden = true; $('#textBtn').setAttribute('aria-expanded', 'false');
+  Object.assign(draft, { finish: 'gold', items: [], history: [], wish: '', share: true, ready: false, tossed: false });
+  stopCarving(); showColors(false); $('#wishText').value = ''; $('#shareWish').checked = true; $('#typeRow').hidden = true; $('#textBtn').setAttribute('aria-expanded', 'false');
 }
 const draftCoin = () => ({ id: 'draft', finish: draft.finish, items: draft.items });
 
@@ -281,29 +331,103 @@ function redrawBase() { drawFace(bg, S, draft.finish); }
 let inkQueued = false;
 function redrawInk() {
   if (inkQueued) return; inkQueued = true;
-  requestAnimationFrame(() => { inkQueued = false; ig.clearRect(0, 0, S, S); drawItems(ig, S, draft.items); $('#drawHere').hidden = draft.items.length > 0; });
+  requestAnimationFrame(() => { inkQueued = false; paintInk(); });
+}
+const flatInk = document.createElement('canvas'); let flatOf = null;
+function finishedInk() { // every finished mark, flattened; redrawn only when the set or the metal changes
+  const done = draft.items.filter(it => !cuts.has(it)), key = [draft.finish, ...done];
+  if (!flatOf || key.length !== flatOf.length || key.some((k, i) => k !== flatOf[i])) {
+    flatOf = key; flatInk.width = flatInk.height = S; const m = flatInk.getContext('2d'), ink = inkOf(draft.finish); m.lineCap = m.lineJoin = 'round';
+    for (const it of done) { m.save(); m.strokeStyle = m.fillStyle = it.c === PLAIN_INK ? ink : it.c; drawItem(m, S, it); m.restore(); }
+  }
+  return flatInk;
+}
+function paintInk() { ig.clearRect(0, 0, S, S); if (draft.items.length) drawItems(ig, S, draft.items, draft.finish, cuts.size || sheen >= 0 ? finishedInk() : null); $('#drawHere').hidden = draft.items.length > 0; }
+
+/* Engraving with light: a warm point glides along your line, the groove opens behind it and glows for a moment as it cools,
+   and once your hand rests a slow gleam passes over the whole engraving. */
+const glowCv = $('#glow'), cg = glowCv.getContext('2d'), GLOW_PAD = 0.2; // wider than the coin, so light can spill past the edge
+const HOT = '255,247,226', WARM = '255,214,140';
+let embers = [], motes = [], sheen = -1, rest = 0, carveRaf = 0, carveLast = 0;
+function carve(it, total) {
+  if (reduceMotion) return;
+  cuts.set(it, { at: 0, v: 0, total }); sheen = -1;
+  if (!carveRaf) { carveLast = performance.now(); carveRaf = requestAnimationFrame(carveStep); }
+}
+function stopCarving() { cuts.clear(); embers = []; motes = []; sheen = -1; rest = 0; cancelAnimationFrame(carveRaf); carveRaf = 0; cg.clearRect(0, 0, glowCv.width, glowCv.height); }
+function carveStep(now) {
+  carveRaf = 0; const dt = Math.min(0.04, (now - carveLast) / 1000); carveLast = now;
+  const C = glowCv.width, k = C / (1 + GLOW_PAD * 2), px = v => (v + GLOW_PAD) * k, hot = Fountain.dab(HOT), warm = Fountain.dab(WARM);
+  cg.globalCompositeOperation = 'source-over'; cg.globalAlpha = 1; cg.clearRect(0, 0, C, C); const tips = [];
+  for (const [it, cut] of cuts) {
+    if (!draft.items.includes(it)) { cuts.delete(it); continue; }
+    const line = it.t === 'line'; if (line) cut.total = lineLength(it.pts);
+    const gap = cut.total - cut.at, want = line ? Math.max(0.12, gap * 5.5) : Math.max(0.1, Math.min(0.62, gap * 4)); // eases away from a stop and eases into one
+    cut.v += (want - cut.v) * (1 - Math.exp(-dt * 11));
+    const from = cut.at; cut.at = Math.min(cut.total, cut.at + cut.v * dt);
+    if (line) {
+      for (let d = (Math.floor(from / 0.006) + 1) * 0.006; d <= cut.at; d += 0.006) {
+        const p = upTo(it.pts, d), e = p[p.length - 1]; embers.push({ x: e[0], y: e[1], w: e[2] ?? 1, age: 0 });
+        if (Math.random() < 0.16) motes.push({ x: e[0], y: e[1], vx: (Math.random() - 0.5) * 0.09, vy: -0.03 - Math.random() * 0.09, r: 0.004 + Math.random() * 0.005, sway: Math.random() * 6, age: 0, life: 0.9 + Math.random() * 0.8 });
+      }
+      const p = upTo(it.pts, cut.at); tips.push(p[p.length - 1]);
+    } else { // the same light, sweeping through the letters
+      const c = layer('words', S), w = c.getContext('2d'), x = (0.5 - cut.total / 2 + cut.at) * S, f = w.createLinearGradient(x - S * 0.2, 0, x + S * 0.02, 0);
+      f.addColorStop(0, `rgba(${HOT},0)`); f.addColorStop(0.72, `rgba(${HOT},.95)`); f.addColorStop(1, `rgba(${HOT},0)`);
+      w.save(); w.lineCap = w.lineJoin = 'round'; w.strokeStyle = w.fillStyle = f; drawItem(w, S, it); w.restore();
+      const fade = Math.min(1, gap * 9); cg.globalAlpha = fade; cg.drawImage(c, px(0), px(0), k, k);
+      Fountain.stamp(cg, warm, px(x / S - 0.03), px(it.y), k * 0.07, k * 0.11, 0.3 * fade);
+      if (Math.random() < 0.3 * fade) motes.push({ x: x / S - 0.03, y: it.y + (Math.random() - 0.5) * it.size * 0.7, vx: (Math.random() - 0.5) * 0.08, vy: -0.03 - Math.random() * 0.08, r: 0.004 + Math.random() * 0.005, sway: Math.random() * 6, age: 0, life: 0.9 + Math.random() * 0.8 });
+    }
+    if (cut.at >= cut.total - 1e-4 && it !== stroke) { cuts.delete(it); rest = 0; }
+  }
+  embers = embers.filter(e => {
+    e.age += dt / 0.75; if (e.age >= 1) return false; const f = (1 - e.age) ** 2;
+    Fountain.stamp(cg, warm, px(e.x), px(e.y), k * 0.03 * e.w, k * 0.03 * e.w, f * 0.1);
+    Fountain.stamp(cg, hot, px(e.x), px(e.y), k * 0.0135 * e.w, k * 0.0135 * e.w, f * 0.5); return true;
+  });
+  motes = motes.filter(p => {
+    p.age += dt; if (p.age > p.life) return false; const u = p.age / p.life;
+    p.x += (p.vx + Math.sin(p.age * 4 + p.sway) * 0.025) * dt; p.y += p.vy * dt;
+    Fountain.stamp(cg, hot, px(p.x), px(p.y), k * p.r * (1.3 - u * 0.5), k * p.r * (1.3 - u * 0.5), Math.sin(Math.min(1, u * 1.6 + 0.1) * Math.PI) * 0.85); return true;
+  });
+  for (const [x, y] of tips) { Fountain.stamp(cg, warm, px(x), px(y), k * 0.085, k * 0.085, 0.38); Fountain.stamp(cg, hot, px(x), px(y), k * 0.022, k * 0.022, 1); }
+  if (!cuts.size && draft.items.length && sheen < 0 && rest >= 0) { rest += dt; if (rest > 0.45) { sheen = 0; rest = -1; } }
+  if (cuts.size) rest = 0;
+  paintInk();
+  if (sheen >= 0) {
+    sheen += dt / 1.15; const u = sheen < 0.5 ? 2 * sheen * sheen : 1 - (2 - 2 * sheen) ** 2 / 2, c = layer('sheen', S), w = c.getContext('2d'), x = (-0.25 + u * 1.5) * S;
+    w.drawImage(finishedInk(), 0, 0); w.globalCompositeOperation = 'source-in';
+    const f = w.createLinearGradient(x - S * 0.16, -S * 0.06, x + S * 0.16, S * 0.06); f.addColorStop(0, `rgba(${HOT},0)`); f.addColorStop(0.5, `rgba(${HOT},.9)`); f.addColorStop(1, `rgba(${HOT},0)`);
+    w.fillStyle = f; w.fillRect(0, 0, S, S); cg.globalAlpha = 1; cg.drawImage(c, px(0), px(0), k, k);
+    if (sheen >= 1) { sheen = -1; }
+  }
+  if (cuts.size || embers.length || motes.length || sheen >= 0 || (rest >= 0 && draft.items.length)) carveRaf = requestAnimationFrame(carveStep);
 }
 function snapshot() { draft.history.push(draft.items.map(i => ({ ...i, pts: i.pts ? i.pts.slice() : undefined }))); if (draft.history.length > 60) draft.history.shift(); }
 
 function buildPickers() {
-  $('#pens').replaceChildren(...PENS.map(([name, c], i) => el('button', {
-    type: 'button', role: 'radio', 'aria-label': name + ' pen', onclick: () => { draft.pen = i; syncPickers(); },
-  }, el('i', { style: `background:${c}` }))));
   $('#finishes').replaceChildren(...FINISHES.map(f => el('button', {
-    type: 'button', role: 'radio', 'aria-label': f.label + ' coin', title: f.label, onclick: () => setFinish(f.k),
-  }, el('img', { src: f.src, alt: '' }))));
-  [$('#pens'), $('#finishes'), $('.tabs')].forEach(arrowKeys);
+    type: 'button', role: 'radio', onclick: e => { setFinish(f.k); if (e.detail) showColors(false); }, // a tap picks and closes; arrow keys keep browsing
+  }, el('img', { src: f.src, alt: '' }), el('span', { text: f.label }))));
+  [$('#finishes'), $('.tabs')].forEach(arrowKeys);
 }
+function showColors(on) { $('#finishes').hidden = !on; $('#colorBtn').setAttribute('aria-expanded', String(on)); }
+$('#colorBtn').onclick = () => { const on = $('#finishes').hidden; showColors(on); if (on) $('#finishes [aria-checked="true"]').focus({ preventScroll: true }); };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#colors')) showColors(false); });
+$('#colors').addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#finishes').hidden) { showColors(false); $('#colorBtn').focus(); } });
+$('#colors').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#colors')) showColors(false); });
 function syncPickers() {
+  const now = FINISHES.find(f => f.k === draft.finish); $('#colorNow').src = now.src;
   const mark = (all, on) => all.forEach((b, i) => { b.setAttribute('aria-checked', String(i === on)); b.tabIndex = i === on ? 0 : -1; });
-  mark($$('#pens button'), draft.pen); mark($$('#finishes button'), FINISHES.findIndex(f => f.k === draft.finish));
+  mark($$('#finishes button'), FINISHES.findIndex(f => f.k === draft.finish));
 }
 function setFinish(k) { // turn the coin over to show the new metal
   if (draft.finish === k) return;
   draft.finish = k; syncPickers();
-  if (reduceMotion) return redrawBase();
+  if (reduceMotion) { redrawInk(); return redrawBase(); }
   $('#coinStage').animate([{ transform: 'perspective(700px) rotateY(0)' }, { transform: 'perspective(700px) rotateY(90deg)' }], { duration: 130, easing: 'ease-in' }).onfinish = () => {
-    redrawBase();
+    redrawBase(); redrawInk();
     $('#coinStage').animate([{ transform: 'perspective(700px) rotateY(-90deg)' }, { transform: 'perspective(700px) rotateY(0)' }], { duration: 380, easing: 'cubic-bezier(.2,1.5,.4,1)' });
   };
 }
@@ -313,7 +437,7 @@ function inkXY(e) { const r = inkCv.getBoundingClientRect(); return [(e.clientX 
 const round3 = v => Math.round(v * 1000) / 1000;
 /* The pen behaves like an engraver's tool: slow strokes cut wide, quick ones thin out, and lines taper as you lift. A stylus uses its real pressure. */
 function addPoint(e) {
-  const p = inkXY(e), q = stroke.pts[stroke.pts.length - 1], dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
+  const raw = inkXY(e), q = stroke.pts[stroke.pts.length - 1], p = [q[0] + (raw[0] - q[0]) * 0.6, q[1] + (raw[1] - q[1]) * 0.6], dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
   if (dist < 0.006) return;
   const speed = dist / Math.max(4, e.timeStamp - stroke.at) * 1000; stroke.at = e.timeStamp;
   const want = e.pointerType === 'pen' && e.pressure ? 0.45 + e.pressure * 1.3 : 1.5 - Math.min(0.95, speed * 0.42);
@@ -323,10 +447,10 @@ inkCv.addEventListener('pointerdown', e => {
   if (stroke || e.button) return;
   e.preventDefault(); inkCv.setPointerCapture(e.pointerId); snapshot();
   const [x, y] = inkXY(e);
-  stroke = { t: 'line', c: PENS[draft.pen][1], w: 0.024, pts: [[round3(x), round3(y), 1.05]] };
+  stroke = { t: 'line', c: PLAIN_INK, w: 0.024, pts: [[round3(x), round3(y), 1.05]] };
   Object.defineProperty(stroke, 'at', { value: e.timeStamp, writable: true }); // timing is only for drawing, never saved
   Object.defineProperty(stroke, 'pid', { value: e.pointerId });
-  draft.items.push(stroke); redrawInk();
+  draft.items.push(stroke); carve(stroke, 0); redrawInk();
 });
 inkCv.addEventListener('pointermove', e => {
   if (!stroke || e.pointerId !== stroke.pid) return;
@@ -334,6 +458,7 @@ inkCv.addEventListener('pointermove', e => {
 });
 ['pointerup', 'pointercancel'].forEach(t => inkCv.addEventListener(t, e => {
   if (!stroke || e.pointerId !== stroke.pid) return;
+  if (t === 'pointerup' && stroke.pts.length > 1) { const [x, y] = inkXY(e), q = stroke.pts[stroke.pts.length - 1]; if (Math.hypot(x - q[0], y - q[1]) > 0.004) stroke.pts.push([round3(x), round3(y), q[2]]); } // the steadied line catches up with the finger
   const p = stroke.pts, n = Math.min(4, p.length - 2); for (let i = 0; i < n; i++) p[p.length - 1 - i][2] = round3(p[p.length - 1 - i][2] * (0.4 + i * 0.16));
   stroke = null; redrawInk();
 }));
@@ -348,14 +473,15 @@ $('#typeRow').addEventListener('submit', e => {
   e.preventDefault();
   const s = $('#typeInput').value.trim(); if (!s) return;
   const n = draft.items.filter(i => i.t === 'text').length;
-  snapshot(); draft.items.push({ t: 'text', s, c: PENS[draft.pen][1], y: [0.66, 0.36, 0.5, 0.8][n % 4], size: 0.16 });
+  const it = { t: 'text', s, c: PLAIN_INK, y: [0.66, 0.36, 0.5, 0.8][n % 4], size: 0.16 };
+  snapshot(); draft.items.push(it); ig.font = textFont(it, S); carve(it, Math.min(0.7, ig.measureText(s).width / S) + 0.06);
   $('#typeInput').value = ''; $('#typeRow').hidden = true; $('#textBtn').setAttribute('aria-expanded', 'false'); redrawInk();
 });
 $('#wishText').addEventListener('input', e => { draft.wish = e.target.value; $('#wishCount').textContent = `${draft.wish.length}/160`; });
 $('#shareWish').addEventListener('change', e => { draft.share = e.target.checked; $('#shareNote').hidden = draft.share; });
 $('#toToss').onclick = () => {
   if (!draft.items.length) { toast('Sign your coin first, or type with Aa'); if (!reduceMotion) $('#coinStage').animate([{ transform: 'none' }, { transform: 'rotate(-4deg) scale(1.03)' }, { transform: 'rotate(3deg) scale(1.03)' }, { transform: 'none' }], 420); return; }
-  draft.wish = $('#wishText').value; draft.ready = true; coinCache.delete('draft:360');
+  stopCarving(); draft.wish = $('#wishText').value; draft.ready = true; coinCache.delete('draft:360');
   location.hash = camPref === null ? 'camera' : 'toss';
 };
 
@@ -547,10 +673,10 @@ function keepsakeBlob(c) {
     g.save(); g.shadowColor = 'rgba(8,12,36,.55)'; g.shadowBlur = 44; g.shadowOffsetY = 22; g.drawImage(coin, (W - 440) / 2, 520, 440, 440); g.restore();
     const wish = publicWish(c);
     g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    let size = 80, lines; // the whole wish always fits
-    do { g.font = `700 ${size}px Caveat, cursive`; lines = wish ? wrapLines(g, wish, W - 180) : [c.priv ? 'A private wish' : 'A silent wish']; size -= 6; } while (lines.length * size > 230 && size > 34);
-    let y = 1150 - (lines.length - 1) * size * 0.5; lines.forEach(l => { g.fillText(l, W / 2, y, W - 120); y += size + 4; });
-    g.fillStyle = '#E9EDF5'; g.font = '700 34px "Bricolage Grotesque", sans-serif'; g.fillText('Drumheller Fountain, ' + fmtDate(c.date), W / 2, 1302);
+    let size = 64, lines; // the whole wish always fits
+    for (;; size -= 4) { g.font = `500 ${size}px "Alan Sans", sans-serif`; lines = wish ? wrapLines(g, wish, W - 180) : [c.priv ? 'A private wish' : 'A silent wish']; if (lines.length * size * 1.25 <= 240 || size <= 32) break; }
+    let y = 1125 + size * 0.35 - (lines.length - 1) * size * 0.625; lines.forEach(l => { g.fillText(l, W / 2, y, W - 120); y += size * 1.25; });
+    g.fillStyle = '#E9EDF5'; g.font = '700 34px "42dot Sans", sans-serif'; g.fillText('Drumheller Fountain, ' + fmtDate(c.date), W / 2, 1302);
     return new Promise(res => cv.toBlob(res, 'image/png'));
   });
 }
@@ -577,20 +703,31 @@ async function shareCoin(c) {
 let collTab = 'all';
 $('#tabMine').onclick = () => { collTab = 'mine'; renderColl(true); };
 $('#tabAll').onclick = () => { collTab = 'all'; renderColl(true); };
-const EMPTY_COIN = '<svg viewBox="0 0 210 120" aria-hidden="true"><g fill="none" stroke="#DDE6F2" stroke-linecap="round"><ellipse cx="105" cy="98" rx="96" ry="15" stroke-opacity=".35" stroke-width="1.5"/><ellipse cx="105" cy="98" rx="62" ry="9" stroke-opacity=".6" stroke-width="1.5"/><circle cx="105" cy="52" r="43" stroke-width="2.5" stroke-dasharray="1 8"/><path d="M83 55c5-15 13-15 12-4-1 10 8 6 12-1 3-6 8-5 6 2-1 6 7 4 13-3" stroke="#DDE6F2" stroke-width="3"/></g></svg>';
+/* Envelopes: linen, starry and lace. Each is a photo in two layers, so the coin sits between the back and the pocket. A coin keeps the same one every visit. */
+const ENVELOPES = ['linen', 'stars', 'lace'];
+const envelopeOf = c => { const i = SAMPLES.findIndex(x => x.id === c.id); return ENVELOPES[(i >= 0 ? i : [...String(c.id)].reduce((n, ch) => n + ch.charCodeAt(0), 0)) % 3]; };
+function envelope(name, inside) {
+  const layer = side => el('img', { class: 'env-' + side, src: `assets/env-${name}-${side}.webp${V}`, alt: '', draggable: 'false' });
+  return el('span', { class: 'env' }, layer('back'), inside, layer('front'));
+}
 function emptyState(title) {
-  const box = el('div', { class: 'empty' }); box.innerHTML = EMPTY_COIN;
-  box.append(el('h2', { text: title }), el('a', { class: 'btn main', href: '#wish', 'data-new': '', text: 'Make a wish' })); return box;
+  const box = el('div', { class: 'empty' });
+  box.append(envelope(ENVELOPES[0]), el('h2', { text: title }), el('a', { class: 'btn main', href: '#wish', 'data-new': '', text: 'Make a wish' })); return box;
 }
 const TILTS = [-7, 5, 9, -4, -10, 6, 3];
 function coinCard(c, i) {
   const shown = publicWish(c), words = c.priv && !c.mine ? 'A private wish' : shown || 'A silent wish';
   const who = c.mine ? (c.priv ? 'Yours, private' : 'Yours') : `${c.sig}${c.sample ? ', example' : ''}`, fresh = c.id === lastCoinId;
   return el('button', {
-    type: 'button', class: 'find' + (fresh ? ' new' : ''), 'data-id': c.id, style: `--i:${Math.min(i, 9)};--tilt:${-TILTS[i % 7] / 2}deg`,
-    onclick: e => { flyFrom = $('img', e.currentTarget).getBoundingClientRect(); location.hash = 'view/' + c.id; },
+    type: 'button', class: 'find' + (fresh ? ' new' : ''), 'data-id': c.id, style: `--i:${Math.min(i, 9)}`,
+    onclick: e => { // the coin slides out of its envelope, then travels to the next screen
+      const img = $('.in', e.currentTarget), open = () => { flyFrom = img.getBoundingClientRect(); location.hash = 'view/' + c.id; };
+      if (reduceMotion) return open(); if (img.dataset.out) return; img.dataset.out = '1';
+      const a = img.animate([{ transform: 'none' }, { transform: 'translateY(-42%) scale(1.06)' }], { duration: 240, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' });
+      a.onfinish = () => { open(); setTimeout(() => { a.cancel(); delete img.dataset.out; }, 300); };
+    },
   },
-    el('img', { src: coinURL(c, 360), alt: '', style: `rotate:${TILTS[i % 7]}deg` }),
+    envelope(envelopeOf(c), el('img', { class: 'in', src: coinURL(c, 360), alt: '', style: `rotate:${TILTS[i % 7]}deg` })),
     el('span', { class: 'slip' },
       el('span', { class: 'w' + (shown ? '' : ' quiet'), text: words }),
       el('span', { class: 'd' }, fresh ? 'Just tossed' : who)));
@@ -643,6 +780,7 @@ $('#viewShare').onclick = () => viewing && shareCoin(viewing);
 /* ---------- 1 · home ---------- */
 let still = false;
 $('#motionBtn').hidden = reduceMotion;
+$('#s-home').addEventListener('click', e => { if (e.target === e.currentTarget && !reduceMotion) { $('#motionBtn').click(); toast(still ? 'Water paused' : 'Water moving'); } }); // tap the fountain to stop or start it
 $('#motionBtn').onclick = () => {
   still = !still; World.pause(still);
   $('#motionBtn').setAttribute('aria-label', still ? 'Play the water' : 'Pause the water');
@@ -700,7 +838,7 @@ addEventListener('hashchange', route);
 /* ---------- start ---------- */
 (async function start() {
   buildPickers();
-  const fonts = document.fonts ? Promise.all(['700 40px Caveat', '500 40px Caveat', '800 40px "Bricolage Grotesque"', '500 20px Figtree'].map(f => document.fonts.load(f))) : Promise.resolve();
+  const fonts = document.fonts ? Promise.all(['400 40px Kapakana', '800 40px "42dot Sans"', '500 20px "Alan Sans"'].map(f => document.fonts.load(f))) : Promise.resolve();
   await Promise.all([
     Promise.race([fonts, sleep(2500)]).catch(() => {}),
     ...FINISHES.map(f => loadImage(f.src).then(i => { faces[f.k] = i; }).catch(() => {})),
