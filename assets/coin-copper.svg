@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-<defs>
-<linearGradient id="rim" x1=".15" y1=".05" x2=".85" y2=".95"><stop offset="0" stop-color="#FFEBDD"/><stop offset=".45" stop-color="#DB8B5C"/><stop offset="1" stop-color="#9C4F28"/></linearGradient>
-<linearGradient id="step" x1=".15" y1=".05" x2=".85" y2=".95"><stop offset="0" stop-color="#6A3216"/><stop offset=".55" stop-color="#9C4F28"/><stop offset="1" stop-color="#FFEBDD"/></linearGradient>
-<radialGradient id="field" cx="34%" cy="26%" r="92%"><stop offset="0" stop-color="#F9C7A3"/><stop offset=".55" stop-color="#DB8B5C"/><stop offset="1" stop-color="#9C4F28"/></radialGradient>
-</defs>
-<circle cx="100" cy="100" r="99.5" fill="#6A3216"/><circle cx="100" cy="100" r="98.4" fill="url(#rim)"/>
-<circle cx="100" cy="100" r="90" fill="url(#step)"/><circle cx="100" cy="100" r="88.2" fill="url(#field)"/>
-</svg>

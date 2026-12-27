@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261226d'; // bump with every asset change, here and in index.html
+const V = '?v=20261226e'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -12,10 +12,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- data ---------- */
 const FINISHES = [
-  { k: 'gold',   label: 'Gold',   src: 'assets/coin-gold.svg' + V,   ink: '#6E4E12' },
-  { k: 'silver', label: 'Silver', src: 'assets/coin-silver.svg' + V, ink: '#4F5566' },
-  { k: 'copper', label: 'Copper', src: 'assets/coin-copper.svg' + V, ink: '#6A3216' },
-  { k: 'lilac',  label: 'Lilac',  src: 'assets/coin-lilac.svg' + V,  ink: '#45307E' },
+  { k: 'gold',   label: 'Gold',   src: 'assets/coin-gold.webp' + V,   ink: '#35230A' },
+  { k: 'silver', label: 'Silver', src: 'assets/coin-silver.webp' + V, ink: '#2B2C31' },
+  { k: 'copper', label: 'Copper', src: 'assets/coin-copper.webp' + V, ink: '#33150A' },
+  { k: 'lilac',  label: 'Lilac',  src: 'assets/coin-lilac.webp' + V,  ink: '#271A42' },
 ];
 const DOODLES = { // drawn on a 200 x 200 coin
   star: 'M100 52 L107.1 70.3 L126.6 71.3 L111.4 83.7 L116.5 102.7 L100 92 L83.5 102.7 L88.6 83.7 L73.4 71.3 L92.9 70.3 Z',
@@ -120,10 +120,10 @@ function engrave(g, S, paint) {
     k.globalCompositeOperation = 'source-in'; k.fillStyle = colour; k.fillRect(0, 0, S, S); return c;
   };
   g.save();
-  g.globalAlpha = 0.85; g.drawImage(tint('lip', '#FFFFFF'), o * 0.8, o * 0.8);
-  g.globalAlpha = 1; g.drawImage(mask, 0, 0);
+  g.globalAlpha = 0.5; g.drawImage(tint('lip', '#FFFFFF'), o * 0.8, o * 0.8);
+  g.globalAlpha = 0.9; g.drawImage(mask, 0, 0); // a little of the worn metal shows through
   g.globalAlpha = 0.55; g.drawImage(tint('wall', '#1A0E04', o * 1.2), 0, 0);
-  g.globalAlpha = 0.34; g.drawImage(tint('glow', '#FFFFFF', -o), 0, 0);
+  g.globalAlpha = 0.2; g.drawImage(tint('glow', '#FFFFFF', -o), 0, 0);
   g.restore();
 }
 /* Marks still being cut: item -> how far along it the tool has got, in coin widths. */

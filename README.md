@@ -30,7 +30,7 @@ This is the high-fidelity prototype of *Drumheller Wishes*, a project for HCDE 5
 Drumheller at dusk where you meet the fountain, and plain pages everywhere else: white while you make your coin, dark green while you read. Titles are in 42dot Sans, sentences and wishes in Alan Sans. Cursive (Kapakana) appears only as the name engraved on a coin.
 
 - **Scenery only where it matters.** The fountain shows on the first screen, the toss and the landing. Every other screen is flat white or green, so the coin is the only decoration.
-- **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coin faces are plain to leave room for them. Coins saved earlier are shown the same way.
+- **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coins look like old struck metal (worn rim, beading, tarnish, fine scratches), with a plain middle to leave room for them. Coins saved earlier are shown the same way.
 - **Envelopes.** Linen, starry and lace, cut from photos Surabhi chose (`assets/env-*.webp`). Each has a back and a pocket layer, so the coin sits inside. A coin keeps the same envelope each visit.
 - **Paper for words.** You write on a taped, torn scrapbook page and read on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
 - **Motion you can stop.** Tap the fountain on the landing screen to pause the water. Keyboard and screen reader users get a pause button for it. With reduced motion turned on, the fountain is a still picture and screens change instantly.
@@ -58,4 +58,4 @@ Then open http://localhost:8000. To try the camera, use a phone on the live site
 - `index.html`, `style.css` and `app.js`: the app
 - `fountain.js`: the moving water, drawn on a canvas. It also draws the still fountain on the placard and in saved pictures
 - `placard.html`: printable sign with the QR code
-- `assets/`: fountain scene, coin faces and QR code (SVG)
+- `assets/`: fountain scene and QR code (SVG), coin faces, envelopes and paper (WebP)
