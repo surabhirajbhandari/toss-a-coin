@@ -8,11 +8,11 @@
 <meta name="description" content="Make a wish and leave your mark at UW's Drumheller Fountain. Toss a digital coin and read the wishes others have left here.">
 <meta property="og:title" content="Toss a Coin · Drumheller Wishes">
 <meta property="og:description" content="Make a wish and leave your mark. Toss a digital coin into Drumheller Fountain.">
-<link rel="icon" type="image/png" href="assets/icon.png?v=20261227b">
+<link rel="icon" type="image/png" href="assets/icon.png?v=20261228b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400..800&family=Alan+Sans:wght@400..700&family=Kapakana:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="style.css?v=20261228b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -91,12 +91,9 @@
       </form>
     </div>
     <div class="paper wish-paper">
-      <div class="scrap">
-        <div class="page">
-          <div class="lbl"><label for="wishText">Your wish</label><span class="count" id="wishCount">0/160</span></div>
-          <textarea id="wishText" class="lined" maxlength="160" placeholder="I wish…" aria-describedby="wishCount"></textarea>
-        </div>
-        <i class="tape"></i><i class="star"></i><i class="star two-s"></i>
+      <div class="page">
+        <div class="lbl"><label for="wishText">Your wish</label><span class="count" id="wishCount">0/160</span></div>
+        <textarea id="wishText" class="lined" rows="1" maxlength="160" placeholder="I wish…" aria-describedby="wishCount"></textarea>
       </div>
       <label class="switch-row"><span><b>Let others read my wish</b><span id="shareNote" hidden>People will only see your coin</span></span><input type="checkbox" role="switch" id="shareWish" aria-describedby="shareNote" checked></label>
       <button class="btn ink" type="button" id="toToss">Next: toss it in</button>
@@ -190,7 +187,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 </main>
 
-<script src="fountain.js?v=20261227b"></script>
-<script src="app.js?v=20261227b"></script>
+<script src="fountain.js?v=20261228b"></script>
+<script src="app.js?v=20261228b"></script>
 </body>
 </html>
