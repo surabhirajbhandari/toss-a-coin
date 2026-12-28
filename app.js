@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261228a'; // bump with every asset change, here and in index.html
+const V = '?v=20261228b'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -538,8 +538,8 @@ $('#typeRow').addEventListener('submit', e => {
   snapshot(); draft.items.push(it); ig.font = textFont(it, S); carve(it, Math.min(0.7, ig.measureText(s).width / S) + 0.06);
   $('#typeInput').value = ''; $('#typeRow').hidden = true; $('#textBtn').setAttribute('aria-expanded', 'false'); redrawInk();
 });
-// the wish box is as tall as its words, so its one line always sits under the last of them
-const fitWish = () => { const w = $('#wishText'); w.style.height = ''; if (w.scrollHeight > w.clientHeight) w.style.height = `${w.scrollHeight + 2}px`; };
+// the wish panel grows with its words, so all of them stay in view
+const fitWish = () => { const w = $('#wishText'); w.style.minHeight = ''; if (w.scrollHeight > w.clientHeight) w.style.minHeight = `${Math.min(w.scrollHeight, 270)}px`; };
 addEventListener('resize', fitWish);
 $('#wishText').addEventListener('input', e => { fitWish(); draft.wish = e.target.value; $('#wishCount').textContent = `${draft.wish.length}/160`; });
 $('#shareWish').addEventListener('change', e => { draft.share = e.target.checked; $('#shareNote').hidden = draft.share; });

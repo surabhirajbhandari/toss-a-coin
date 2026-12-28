@@ -124,14 +124,15 @@ h1:focus{outline:none}
 .type-row input{flex:1;min-width:0;height:44px;padding:0 var(--s4);border:1.5px solid #6F8A7E;border-radius:22px;background:var(--paper);color:var(--indigo);font-size:16px}
 .type-row button{height:44px;padding:0 var(--s5);border:0;border-radius:22px;background:var(--green);color:#fff;font-weight:700}
 .wish-paper{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s2);padding-top:var(--s2)}
-/* the wish: words on the white page over one line, which moves down as you write */
-.page{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:var(--s2);padding:var(--s2) 0}
+/* the wish: a soft panel, the same green as the round buttons, that grows with the words */
+.page{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s2);margin:var(--s1) 0;padding:18px 18px 14px;border-radius:20px;background:#EDF3EF}
+.page:focus-within{outline:2px solid var(--green);outline-offset:-2px}
 .lbl{display:flex;justify-content:space-between;align-items:baseline}
 .lbl label{font-weight:750;font-size:var(--t3)}
 .count{font-size:var(--t1);color:#4F6B60;font-variant-numeric:tabular-nums}
-.lined{display:block;width:100%;height:49px;max-height:241px;resize:none;padding:6px 0 9px;border:0;border-bottom:2px solid var(--green);border-radius:0;background:none;font-family:var(--text);font-weight:450;font-size:24px;line-height:32px;overflow-y:auto}
+.lined{display:block;flex:1 0 auto;width:100%;height:auto;min-height:60px;resize:none;padding:0;border:0;border-radius:0;background:none;font-family:var(--text);font-weight:450;font-size:22px;line-height:30px;overflow-y:auto}
 .lined::placeholder{color:#4F6B60;opacity:1}
-.lined:focus-visible{outline:none;border-bottom-color:var(--teal);box-shadow:0 2px 0 var(--teal)} /* writing: the line thickens */
+.lined:focus-visible{outline:none} /* the panel shows the focus */
 .switch-row{display:flex;align-items:center;gap:var(--s3);min-height:52px;cursor:pointer}
 .switch-row>span{flex:1;line-height:1.3;color:var(--ink-2)}
 .switch-row b{display:block;color:var(--green)}
@@ -234,7 +235,7 @@ h1:focus{outline:none}
   .rail{gap:2px}
   .coin-stage{width:min(56vw,27vh);width:min(56vw,27dvh)}
   .wish-paper{gap:0;padding-top:var(--s1)}
-  .page{padding:var(--s1) 0}
+  .page{padding:14px 16px 10px}
   .cam-paper{gap:var(--s2);padding-top:var(--s4)}
   .cam-paper h1{font-size:26px}
   .done-body h1{font-size:32px}
@@ -270,6 +271,8 @@ h1:focus{outline:none}
   .coin-row{justify-content:center;gap:var(--s5);max-width:none}
   .coin-stage{width:min(30vw,42vh,400px)}
   .wish-paper{flex:none;gap:var(--s3)}
+  .page{padding:22px 24px 18px}
+  .lined{min-height:120px}
   #s-camera .topbar{justify-content:flex-start;gap:var(--s5)}
   .ready .coin{width:min(26vw,40vh)}
 
