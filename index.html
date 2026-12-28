@@ -8,16 +8,15 @@
 <meta name="description" content="Make a wish and leave your mark at UW's Drumheller Fountain. Toss a digital coin and read the wishes others have left here.">
 <meta property="og:title" content="Toss a Coin · Drumheller Wishes">
 <meta property="og:description" content="Make a wish and leave your mark. Toss a digital coin into Drumheller Fountain.">
-<link rel="icon" type="image/png" href="assets/icon.png?v=20261226e">
+<link rel="icon" type="image/png" href="assets/icon.png?v=20261227b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400..800&family=Alan+Sans:wght@400..700&family=Kapakana:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=20261226e">
+<link rel="stylesheet" href="style.css?v=20261227b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
@@ -55,38 +54,6 @@
       <p>Write a wish, engrave a coin, toss it in.</p>
       <a class="btn main" href="#wish" data-new>Make a wish</a>
       <a class="link-btn" href="#coll">Read wishes</a>
-    </div>
-  </section>
-
-  <!-- 2 · MAP -->
-  <section class="screen dark" id="s-map" hidden aria-labelledby="mapTitle">
-    <header class="topbar">
-      <a class="icon-btn" href="#home" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
-      <h1 id="mapTitle">Wish spots</h1>
-    </header>
-    <div class="paper map-paper">
-      <figure class="map-card">
-        <svg viewBox="0 0 350 236" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map, not to scale: The Quad at the top right, Suzzallo Library on the left, Drumheller Fountain at the bottom">
-          <rect width="350" height="236" fill="#CFDDD8"/>
-          <path d="M-10 60 Q 60 30 120 48 T 350 6 V-10 H-10Z" fill="#BFD2CB"/>
-          <path d="M163 176 L 360 262 V 196 L 198 158 Z" fill="#A9C6BC"/>
-          <g fill="none" stroke="#F6F3EE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M102 108 Q 118 150 160 172"/><path d="M130 88 Q 190 92 240 62"/><path d="M160 172 Q 236 150 262 82"/><path d="M-6 132 Q 60 140 102 116"/></g>
-          <rect x="196" y="14" width="126" height="78" rx="6" fill="#B4CFBB"/><path d="M196 14 L322 92 M322 14 L196 92" stroke="#F6F3EE" stroke-width="4"/>
-          <g fill="#7A3E48"><path d="M188 8h10v90h-10zM320 8h10v90h-10zM206 2h50v9h-50zM264 2h50v9h-50z"/><path d="M36 74h34v-10h34v10h26v34h-94z"/></g>
-          <g fill="#5B2D40"><path d="M36 74l8-7h18l8 7zM104 74l5-7h16l5 7zM70 64l17-14 17 14z"/></g>
-          <g fill="#F2A7BC"><circle cx="216" cy="30" r="8"/><circle cx="240" cy="22" r="7"/><circle cx="280" cy="24" r="8"/><circle cx="304" cy="36" r="8"/><circle cx="214" cy="66" r="8"/><circle cx="240" cy="82" r="7"/><circle cx="282" cy="80" r="8"/><circle cx="304" cy="66" r="7"/></g>
-          <g fill="#F9CBD7"><circle cx="213" cy="27" r="3"/><circle cx="277" cy="21" r="3"/><circle cx="301" cy="33" r="3"/><circle cx="211" cy="63" r="3"/><circle cx="279" cy="77" r="3"/></g>
-          <g fill="#3B6B62"><path d="M20 176l9-26 9 26zM36 186l8-22 8 22zM300 146l8-22 8 22zM318 158l9-26 9 26zM66 158l6-18 6 18z"/></g>
-          <ellipse cx="166" cy="184" rx="54" ry="25" fill="#C79BA6"/><ellipse cx="166" cy="182" rx="49" ry="21" fill="#1F6F78"/><ellipse cx="166" cy="182" rx="26" ry="10" fill="none" stroke="#9ADAD5" stroke-width="1.5"/>
-          <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M166 182V152" stroke-width="5"/><path d="M158 182q-4-14-14-3M174 182q4-14 14-3" stroke-width="2"/></g>
-          <g font-family="42dot Sans, sans-serif" font-size="12" font-weight="700" fill="#1B1E45"><text x="36" y="124">Suzzallo Library</text><text x="236" y="112">The Quad</text><text x="224" y="190">You are here</text><text x="300" y="226" text-anchor="middle" font-weight="600">Rainier Vista</text></g>
-        </svg>
-      </figure>
-      <div class="spots">
-        <a class="spot live" href="#home"><span class="spot-ico"><img src="assets/coin-gold.webp?v=20261226e" alt=""></span><span class="spot-txt"><b>Drumheller Fountain</b></span><span class="tag">Open now</span></a>
-        <button class="spot" type="button" data-soon="The Quad"><span class="spot-ico quad"><svg viewBox="0 0 24 24" fill="none" stroke="#9C2F55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C10 6 12 3.5 12 3.5s2 2.5 0 6.3M14.1 11.3c3.6-1.9 6 .2 6 .2s-1.7 2.8-5.9 1.9M13.3 14c2 3.6-.3 6-.3 6s-2.7-1.6-1.7-5.8M10.6 14c-2 3.6.3 6 .3 6M9.9 11.3C6.3 9.4 3.9 11.5 3.9 11.5s1.7 2.8 5.9 1.9"/></svg></span><span class="spot-txt"><b>The Quad</b></span><span class="tag">Soon</span></button>
-        <button class="spot" type="button" data-soon="Suzzallo Library"><span class="spot-ico suzz"><svg viewBox="0 0 24 24" fill="none" stroke="#2F4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg></span><span class="spot-txt"><b>Suzzallo Library</b></span><span class="tag">Soon</span></button>
-      </div>
     </div>
   </section>
 
@@ -188,7 +155,6 @@
   <section class="screen dark" id="s-coll" hidden aria-labelledby="collTitle">
     <header class="topbar">
       <a class="icon-btn" href="#home" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
-      <a class="icon-btn" href="#map" aria-label="Map"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
     </header>
     <div class="coll-head"><h1 id="collTitle">Wishes at Drumheller</h1><p id="collCount" class="sr-only" role="status"></p></div>
     <div class="filters">
@@ -224,7 +190,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 </main>
 
-<script src="fountain.js?v=20261226e"></script>
-<script src="app.js?v=20261226e"></script>
+<script src="fountain.js?v=20261227b"></script>
+<script src="app.js?v=20261227b"></script>
 </body>
 </html>

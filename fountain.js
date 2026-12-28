@@ -145,5 +145,5 @@ const Fountain = (() => {
     g.restore();
   }
 
-  return { CX, CY, COLUMN, SURFACE, WIDTH: 2400, draw, picture, dab, stamp, hash, frac };
+  return { CX, CY, COLUMN, POND_TOP, SURFACE, WIDTH: 2400, draw, picture, dab, stamp, hash, frac };
 })();

@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261226e'; // bump with every asset change, here and in index.html
+const V = '?v=20261227b'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -213,7 +213,7 @@ const publicWish = c => (c.priv && !c.mine) ? '' : c.wish;
 
 /* ---------- the world behind the screens ----------
    A single tall place. Each screen looks at a different height of it, and moving between screens moves the view. */
-const PLAIN_PLACES = new Set(['map', 'wish', 'camera', 'coll', 'view']); // one flat colour; the fountain shows only where you meet it
+const PLAIN_PLACES = new Set(['wish', 'camera', 'coll', 'view']); // one flat colour; the fountain shows only where you meet it
 const WHITE_PLACES = new Set(['wish', 'camera']);
 const World = (() => {
   const land = $('#land'), deep = $('#deep'), water = $('#water'), g = water.getContext('2d');
@@ -240,7 +240,6 @@ const World = (() => {
     const home = CY - homeY / s, x = W / 2;
     return {
       home: { x: homeX, y: home },
-      map: { x: homeX, y: Math.max(0, home - 150) },
       wish: { x, y: 880 },
       camera: { x, y: 850 },
       toss: { x, y: CY - tossY() / s },
@@ -274,6 +273,66 @@ const World = (() => {
     }
     for (let i = 0; i < 16; i++) stamp(g, i % 2 ? aqua : white, frac(hash(i + 31) + t * 0.006) * (W + 160) - 80, top + 20 + hash(i + 61) * H * 0.34, 40 + hash(i) * 60, 2.5, 0.09 + 0.08 * Math.sin(t * 1.1 + i));
   }
+  /* Ripples that follow a cursor or a finger. A small sheet of water covers the wet part of the window: a touch presses it down,
+     the waves spread, cross and fade by themselves, and their slopes catch the light. Cells are squashed to match the slant of the pond. */
+  const WET = new Set(['home', 'toss', 'done']);
+  const sheet = document.createElement('canvas'), sg = sheet.getContext('2d');
+  let now0 = null, was0, pic, cols = 0, rows = 0, cw = 3, ch = 1, sheetTop = 0, calm = true, owed = 0, hover = null, lastDrop = { x: 0, y: 0, t: -9 };
+  function settle() { if (!calm) { now0.fill(0); was0.fill(0); } calm = true; hover = null; }
+  function layWater() { // match the sheet to what is on screen
+    const below = cam.y > SURFACE, top = below ? 0 : Math.max(0, (Fountain.POND_TOP + 4 - cam.y) * s), w = Math.max(3, W / 300), h = w * (below ? 0.85 : 0.36);
+    const c = Math.ceil(W / w) + 2, r = Math.ceil((H - top) / h) + 2;
+    if (now0 && c === cols && r === rows && top === sheetTop) return;
+    cols = c; rows = r; cw = w; ch = h; sheetTop = top; now0 = new Float32Array(c * r); was0 = new Float32Array(c * r);
+    sheet.width = c; sheet.height = r; pic = sg.createImageData(c, r);
+  }
+  function press(px, py, force, size = 1) {
+    layWater(); if (py < sheetTop) return; // sky, mountain or buildings
+    const near = cam.y > SURFACE ? 1 : Math.min(1, (py - sheetTop) / (300 * s)), R = (2.6 + near * 2.2) * size, x0 = px / cw + 1, y0 = (py - sheetTop) / ch + 1;
+    for (let y = Math.max(1, Math.ceil(y0 - R)); y <= Math.min(rows - 2, y0 + R); y++) for (let x = Math.max(1, Math.ceil(x0 - R)); x <= Math.min(cols - 2, x0 + R); x++) {
+      const d = Math.hypot(x - x0, y - y0) / R; if (d < 1) now0[y * cols + x] -= force * (0.5 + 0.5 * Math.cos(d * Math.PI));
+    }
+    lastDrop = { x: px, y: py, t: clock }; if (calm) { calm = false; owed = 0; }
+  }
+  function touchWater(e, x, y, tap) {
+    const dry = !WET.has(place) || paused || held || move || e.target.closest?.('a,button,input,textarea,#tossCoin');
+    if (dry) { hover = null; return; }
+    if (tap) press(x, y, 1.5, 1.5);
+    else { // fill in the path, so a quick hand still leaves one unbroken wake
+      const from = hover || { x, y }, far = Math.hypot(x - from.x, y - from.y), n = Math.min(24, Math.ceil(far / (cw * 2)));
+      for (let i = 1; i <= n; i++) press(from.x + (x - from.x) * i / n, from.y + (y - from.y) * i / n, Math.min(0.22, 0.09 + far * 0.008));
+    }
+    hover = { x, y }; wake();
+  }
+  function flow(dt) {
+    if (calm) return;
+    owed = Math.min(owed + dt * 60, 3);
+    while (owed >= 1) {
+      owed--; const a = now0, b = was0; // b becomes the next moment
+      for (let y = 1; y < rows - 1; y++) for (let i = y * cols + 1, end = i + cols - 2; i < end; i++) b[i] = ((a[i - 1] + a[i + 1] + a[i - cols] + a[i + cols]) * 0.5 - b[i]) * 0.966;
+      now0 = b; was0 = a;
+    }
+  }
+  function drawWater() {
+    if (calm) return;
+    const d = pic.data, a = now0, below = cam.y > SURFACE, most = below ? 70 : 104; let peak = 0;
+    for (let y = 1; y < rows - 1; y++) {
+      const shore = Math.min(1, y / 14);
+      for (let x = 1; x < cols - 1; x++) {
+        const i = y * cols + x, slope = a[i + cols] - a[i - cols] + (a[i + 1] - a[i - 1]) * 0.6, k = i * 4, v = Math.abs(slope); if (v > peak) peak = v;
+        if (slope > 0) { d[k] = 255; d[k + 1] = 240; d[k + 2] = 232; } else { d[k] = 20; d[k + 1] = 28; d[k + 2] = 66; }
+        d[k + 3] = v < 0.004 ? 0 : most * shore * (1 - Math.exp(-v * 9));
+      }
+    }
+    if (peak < 0.01) { const h = hover; settle(); hover = h; return; }
+    sg.putImageData(pic, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(sheet, -cw, sheetTop - ch, cols * cw, rows * ch);
+  }
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') touchWater(e, e.clientX, e.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => touchWater(e, e.clientX, e.clientY, true), { passive: true });
+  addEventListener('touchmove', e => { const f = e.touches[0]; touchWater(e, f.clientX, f.clientY); }, { passive: true });
+  ['touchend', 'touchcancel', 'blur'].forEach(n => addEventListener(n, () => { hover = null; }));
+  document.documentElement.addEventListener('pointerleave', () => { hover = null; });
+
   function render() {
     const d = water.width / W, top = (SURFACE - cam.y) * s;
     land.style.transform = `translate3d(${cam.x - homeX}px,${-cam.y * s}px,0)`;
@@ -282,10 +341,10 @@ const World = (() => {
     g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H);
     if (held) return;
     if (top > 0) {
-      g.save(); g.beginPath(); g.rect(0, 0, W, top); g.clip(); g.translate(cam.x - CX * s, -cam.y * s); g.scale(s, s);
+      g.save(); g.beginPath(); g.rect(0, 0, W, top); g.clip(); if (cam.y <= SURFACE) drawWater(); g.translate(cam.x - CX * s, -cam.y * s); g.scale(s, s);
       Fountain.draw(g, clock, { x0: CX - cam.x / s, x1: CX + (W - cam.x) / s, y0: cam.y, y1: cam.y + H / s }); g.restore();
     }
-    if (top < H) under(clock, top);
+    if (top < H) { under(clock, top); if (cam.y > SURFACE) drawWater(); }
   }
   function tick(now) {
     raf = 0; const dt = Math.min(0.1, (now - last) / 1000);
@@ -293,13 +352,14 @@ const World = (() => {
       const p = Math.min(1, (now - move.t0) / move.ms), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
       cam = { x: move.from.x + (move.to.x - move.from.x) * e, y: move.from.y + (move.to.y - move.from.y) * e };
       if (p === 1) move = null;
-    } else if (dt < 0.028) return wake(); // about 30 frames a second is plenty for drifting water, and kinder to batteries
+    } else if (dt < 0.028 && calm) return wake(); // about 30 frames a second is plenty for drifting water, and kinder to batteries
     last = now; if (!paused) clock += dt;
+    if (move) settle(); else { if (hover && !paused && clock - lastDrop.t > 1.1) press(hover.x, hover.y, 0.8, 1.2); if (!paused) flow(dt); } // a resting cursor keeps the water gently moving
     render(); wake();
   }
   function wake() { if (!raf && !document.hidden && !held && (move || (!paused && !plain))) raf = requestAnimationFrame(tick); }
   function go(name, jump) {
-    place = name; plain = PLAIN_PLACES.has(name); $('#world').classList.toggle('plain', plain);
+    place = name; plain = PLAIN_PLACES.has(name); settle(); $('#world').classList.toggle('plain', plain);
     if (plain) $('#world').classList.toggle('white', WHITE_PLACES.has(name)); $('meta[name=theme-color]').content = WHITE_PLACES.has(name) ? '#FFFFFF' : '#0F3D2E';
     if (name === 'home') { const was = s; measure(); if (was !== s) jump = true; }
     const to = view(name); last = performance.now();
@@ -309,7 +369,8 @@ const World = (() => {
   }
   document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
   return {
-    go, resize() { measure(); go(place, true); },
+    dunk(x, y) { if (!paused && !held) { press(x, y, 3.2, 2.4); wake(); } }, // the coin lands
+    go, resize() { settle(); now0 = null; measure(); go(place, true); },
     hold(on) { if (held === on) return; held = on; last = performance.now(); render(); wake(); }, // the real fountain is showing instead
     pause(on) { paused = on; last = performance.now(); wake(); },
     ring() { const y = tossY() + 6 * s, w = Math.min(W - 24, 352 * s), h = 88 * s; return { x: (W - w) / 2, y: y - h / 2, w, h }; },
@@ -586,7 +647,7 @@ function toss(power = 0.35) {
   lastCoinId = coin.id; draft.tossed = true;
   const land = () => {
     if (current !== 'toss') return;
-    tc.style.visibility = 'hidden'; splash(tx - sec.left, ty - sec.top, r.width / 320); buzz([18, 50, 28]);
+    tc.style.visibility = 'hidden'; splash(tx - sec.left, ty - sec.top, r.width / 320); World.dunk(tx, ty); buzz([18, 50, 28]);
     setTimeout(() => { if (current === 'toss') location.hash = 'done'; }, reduceMotion ? 700 : 1150);
   };
   if (reduceMotion) return land();
@@ -780,18 +841,15 @@ $('#viewShare').onclick = () => viewing && shareCoin(viewing);
 /* ---------- 1 · home ---------- */
 let still = false;
 $('#motionBtn').hidden = reduceMotion;
-$('#s-home').addEventListener('click', e => { if (e.target === e.currentTarget && !reduceMotion) { $('#motionBtn').click(); toast(still ? 'Water paused' : 'Water moving'); } }); // tap the fountain to stop or start it
 $('#motionBtn').onclick = () => {
   still = !still; World.pause(still);
   $('#motionBtn').setAttribute('aria-label', still ? 'Play the water' : 'Pause the water');
   $('#motionBtn use').setAttribute('href', still ? '#i-play' : '#i-pause');
 };
 
-/* ---------- 2 · map ---------- */
-$$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon} is coming soon`)));
 
 /* ---------- navigation ---------- */
-const SCREENS = { home: '#s-home', map: '#s-map', wish: '#s-wish', camera: '#s-camera', toss: '#s-toss', done: '#s-done', coll: '#s-coll', view: '#s-view' };
+const SCREENS = { home: '#s-home', wish: '#s-wish', camera: '#s-camera', toss: '#s-toss', done: '#s-done', coll: '#s-coll', view: '#s-view' };
 let current = null, collScroll = 0;
 const leaving = new Map();
 function swap(from, to) { // the old screen fades while the view moves; it can't be reached while it goes
@@ -826,7 +884,6 @@ function route() {
   if (name === 'done') enterDone();
   if (name === 'coll') { renderColl(!backFrom); sec.scrollTop = backFrom ? collScroll : 0; }
   if (name === 'view') { enterView(arg); sec.scrollTop = 0; }
-  if (name === 'map') sec.scrollTop = 0;
   const h = sec.querySelector('h1');
   const again = backFrom && $$('.find').find(b => b.dataset.id === backFrom.id);
   if (again) { again.focus({ preventScroll: true }); carry($('img', again), backFrom.box, 520); }
