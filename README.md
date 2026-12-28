@@ -31,7 +31,7 @@ Drumheller at dusk where you meet the fountain, and plain pages everywhere else:
 - **Scenery only where it matters.** The fountain shows on the first screen, the toss and the landing. Every other screen is flat white or green, so the coin is the only decoration.
 - **Engraved, not inked.** Marks are drawn as grooves with a shaded wall and a lit edge. The coins look like old struck metal (worn rim, beading, tarnish, fine scratches), with a plain middle to leave room for them. Coins saved earlier are shown the same way.
 - **Envelopes.** Linen, starry and lace, cut from photos Surabhi chose (`assets/env-*.webp`). Each has a back and a pocket layer, so the coin sits inside. A coin keeps the same envelope each visit.
-- **Paper for words.** You write on a taped, torn scrapbook page and read on pale paper so the text is easy to read outdoors. One quiet, warm colour marks the main action.
+- **Paper for words.** You write on a plain white page over a single line, and read on pale paper, so the text is easy to read outdoors. One quiet, warm colour marks the main action.
 - **Water that answers.** Move a cursor or finger over the water, on the home and toss screens or underwater after a toss, and ripples follow it.
 - **Motion you can stop.** A pause button on the landing screen stops the water. With reduced motion turned on, the fountain is a still picture, ripples are off and screens change instantly.
 - **Changing assets.** Bump `?v=` in `index.html`, `placard.html` and the `V` constant in `app.js` whenever a file changes.
@@ -57,4 +57,4 @@ Then open http://localhost:8000. To try the camera, use a phone on the live site
 - `index.html`, `style.css` and `app.js`: the app
 - `fountain.js`: the moving water, drawn on a canvas. It also draws the still fountain on the placard and in saved pictures
 - `placard.html`: printable sign with the QR code
-- `assets/`: fountain scene and QR code (SVG), coin faces, envelopes and paper (WebP)
+- `assets/`: fountain scene and QR code (SVG), coin faces and envelopes (WebP)

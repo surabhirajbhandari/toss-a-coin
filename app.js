@@ -3,7 +3,7 @@
    Everything runs in the browser. Coins you toss are kept in this browser's localStorage. */
 'use strict';
 
-const V = '?v=20261227b'; // bump with every asset change, here and in index.html
+const V = '?v=20261228a'; // bump with every asset change, here and in index.html
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -538,7 +538,10 @@ $('#typeRow').addEventListener('submit', e => {
   snapshot(); draft.items.push(it); ig.font = textFont(it, S); carve(it, Math.min(0.7, ig.measureText(s).width / S) + 0.06);
   $('#typeInput').value = ''; $('#typeRow').hidden = true; $('#textBtn').setAttribute('aria-expanded', 'false'); redrawInk();
 });
-$('#wishText').addEventListener('input', e => { draft.wish = e.target.value; $('#wishCount').textContent = `${draft.wish.length}/160`; });
+// the wish box is as tall as its words, so its one line always sits under the last of them
+const fitWish = () => { const w = $('#wishText'); w.style.height = ''; if (w.scrollHeight > w.clientHeight) w.style.height = `${w.scrollHeight + 2}px`; };
+addEventListener('resize', fitWish);
+$('#wishText').addEventListener('input', e => { fitWish(); draft.wish = e.target.value; $('#wishCount').textContent = `${draft.wish.length}/160`; });
 $('#shareWish').addEventListener('change', e => { draft.share = e.target.checked; $('#shareNote').hidden = draft.share; });
 $('#toToss').onclick = () => {
   if (!draft.items.length) { toast('Sign your coin first, or type with Aa'); if (!reduceMotion) $('#coinStage').animate([{ transform: 'none' }, { transform: 'rotate(-4deg) scale(1.03)' }, { transform: 'rotate(3deg) scale(1.03)' }, { transform: 'none' }], 420); return; }
@@ -878,7 +881,7 @@ function route() {
   if (prev === 'toss') { camOff(); clearFx(); }
   swap(prev && $(SCREENS[prev]), sec);
   World.go(name, prev === null);
-  if (name === 'wish') { syncPickers(); redrawBase(); redrawInk(); $('#wishText').value = draft.wish; $('#wishCount').textContent = `${draft.wish.length}/160`; $('#shareWish').checked = draft.share; $('#shareNote').hidden = draft.share; }
+  if (name === 'wish') { syncPickers(); redrawBase(); redrawInk(); $('#wishText').value = draft.wish; fitWish(); $('#wishCount').textContent = `${draft.wish.length}/160`; $('#shareWish').checked = draft.share; $('#shareNote').hidden = draft.share; }
   if (name === 'camera') $('#readyCoin').src = coinURL(draftCoin(), 360, false);
   if (name === 'toss') enterToss();
   if (name === 'done') enterDone();
